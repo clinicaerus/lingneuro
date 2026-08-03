@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingNeuro v3 — Plataforma completa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1B3C;--mag:#E42465;--teal:#3A7D8C;--gold:#C9A84C;
+  --green:#22c55e;--purple:#534AB7;
+  --bg:#f4f4f2;--card:#ffffff;
+  --txt:#1a1a18;--sec:#5a5a57;--muted:#8a8a87;
+  --bdr:rgba(0,0,0,0.09);--bdr-strong:rgba(0,0,0,0.18);
+  --rad:12px;
+}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100vh;color:var(--txt)}
+
+/* ── APP SHELL ── */
+.app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:72px}
+.hdr{background:var(--navy);padding:14px 18px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-size:17px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
+.logodot{width:8px;height:8px;border-radius:50%;background:var(--mag);flex-shrink:0}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.xp-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px}
+.xp-bar-w{width:60px;height:5px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.xp-bar-f{height:100%;background:var(--teal);border-radius:3px;transition:width .5s}
+.xp-num{font-size:12px;color:rgba(255,255,255,.9);min-width:28px;font-weight:500}
+.streak{font-size:12px;color:#fff;display:flex;align-items:center;gap:4px}
+
+/* ── SCREENS ── */
+.screen{display:none;padding:16px}
+.screen.active{display:block}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:420px;max-width:100%;background:var(--card);border-top:0.5px solid var(--bdr);display:flex;z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;cursor:pointer;transition:opacity .15s;position:relative}
+.ni:hover{opacity:.7}
+.ni.active .ni-lbl{color:var(--navy);font-weight:600}
+.ni.active .ni-icon{transform:scale(1.1)}
+.ni-icon{font-size:20px;line-height:1}
+.ni-lbl{font-size:10px;color:var(--sec)}
+.ni-dot{position:absolute;top:8px;right:calc(50% - 14px);width:6px;height:6px;border-radius:50%;background:var(--mag)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:0.5px solid var(--bdr);border-radius:var(--rad);padding:16px;margin-bottom:12px}
+.card-top{height:3px;border-radius:var(--rad) var(--rad) 0 0;margin:-16px -16px 14px -16px}
+.sectitle{font-size:11px;font-weight:600;color:var(--sec);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px}
+
+/* ── HOME ── */
+.daily-hero{background:var(--navy);border-radius:var(--rad);padding:18px;margin-bottom:14px;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;gap:14px}
+.daily-hero:hover{opacity:.92}
+.dh-left{flex:1}
+.dh-badge{font-size:10px;font-weight:600;background:var(--mag);color:#fff;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:6px;letter-spacing:.4px}
+.dh-title{font-size:16px;font-weight:600;color:#fff;margin-bottom:3px;line-height:1.3}
+.dh-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.dh-timer{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;text-align:center;flex-shrink:0}
+.dh-min{font-size:22px;font-weight:700;color:var(--gold);display:block;line-height:1}
+.dh-lab{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}
+
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mod-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:var(--rad);padding:14px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.mod-card:hover{transform:translateY(-2px)}
+.mod-card.locked{opacity:.45;cursor:not-allowed}
+.mod-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rad) var(--rad) 0 0}
+.mod-icon{font-size:26px;margin-bottom:7px;display:block}
+.mod-name{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.mod-prog{font-size:11px;color:var(--sec);margin-bottom:7px}
+.mpbar{height:4px;background:var(--bdr);border-radius:2px;overflow:hidden}
+.mpfill{height:100%;border-radius:2px}
+
+/* ── AI FRASES ── */
+.ai-input-area{display:flex;gap:8px;margin-bottom:12px}
+.ai-input{flex:1;padding:10px 14px;border-radius:10px;border:1.5px solid var(--bdr);font-size:13px;font-family:inherit;color:var(--txt);background:var(--bg);transition:border-color .2s;resize:none;line-height:1.5}
+.ai-input:focus{outline:none;border-color:var(--teal)}
+.ai-send-btn{width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0;align-self:flex-end}
+.ai-send-btn:hover{background:#1a2d5a}
+.ai-send-btn:disabled{background:var(--bdr);cursor:not-allowed}
+.ai-response{background:var(--bg);border:0.5px solid var(--bdr);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;color:var(--txt);min-height:60px;position:relative}
+.ai-response.loading::after{content:'...';animation:dots 1.2s infinite}
+.thinking-dots{display:flex;gap:5px;padding:6px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:bounce-dot .9s infinite}
+.dot:nth-child(2){animation-delay:.15s}
+.dot:nth-child(3){animation-delay:.3s}
+.ai-eng{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px;line-height:1.5}
+.ai-esp{font-size:12px;color:var(--sec);margin-bottom:10px;font-style:italic}
+.ai-tip{font-size:11px;color:var(--teal);background:#e1f5ee;padding:7px 10px;border-radius:6px;margin-bottom:8px;line-height:1.5}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--bg);border:0.5px solid var(--bdr);cursor:pointer;color:var(--sec);transition:all .15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.syl-inline{display:inline;font-weight:600}
+.syl-0{color:var(--mag)}
+.syl-1{color:var(--teal)}
+.syl-2{color:var(--gold)}
+.mode-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.mmode{padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--card);font-size:11px;font-weight:600;color:var(--sec);cursor:pointer;transition:all .15s}
+.mmode.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ── NEURODESARROLLO ── */
+.scenario-header{background:var(--navy);border-radius:var(--rad);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.sc-emoji{font-size:54px;display:block;margin-bottom:8px}
+.sc-title{font-size:16px;font-weight:600;color:#fff;margin-bottom:4px}
+.sc-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.sc-badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;text-align:center}
+.sc-badge-num{font-size:18px;font-weight:700;color:var(--gold);display:block;line-height:1}
+.sc-badge-lab{font-size:9px;color:rgba(255,255,255,.5)}
+
+.conversation{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;max-height:340px;overflow-y:auto;padding-right:4px}
+.bubble{max-width:85%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.6;position:relative;animation:fadeUp .25s ease}
+.bubble.native{background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-start}
+.bubble.native .b-name{font-size:10px;color:rgba(255,255,255,.5);margin-bottom:3px;font-weight:600}
+.bubble.user{background:var(--mag);color:#fff;border-radius:16px 16px 16px 4px;align-self:flex-end}
+.bubble.user .b-name{font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;font-weight:600}
+.bubble.hint{background:#e1f5ee;color:#0F6E56;border-radius:10px;align-self:center;font-size:11px;padding:7px 12px;max-width:95%;border:0.5px solid #9FE1CB}
+.bubble .b-trans{font-size:10px;opacity:.6;margin-top:4px;font-style:italic}
+.b-audio-btn{background:none;border:none;cursor:pointer;font-size:14px;margin-left:6px;opacity:.7;vertical-align:middle}
+.b-audio-btn:hover{opacity:1}
+
+.reply-options{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.reply-opt{background:var(--card);border:1.5px solid var(--bdr);border-radius:10px;padding:11px 14px;cursor:pointer;transition:all .15s;text-align:left}
+.reply-opt:hover:not(:disabled){border-color:var(--teal);background:#f0fafb}
+.reply-opt:disabled{opacity:.6;cursor:not-allowed}
+.reply-opt.selected-ok{border-color:var(--green);background:#f0fdf4}
+.reply-opt.selected-ko{border-color:var(--mag);background:#fff0f5}
+.ro-eng{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.ro-esp{font-size:11px;color:var(--sec)}
+.ro-feedback{font-size:11px;margin-top:5px;padding:5px 8px;border-radius:6px}
+.ro-feedback.ok{background:#dcfce7;color:#15803d}
+.ro-feedback.ko{background:#fee2e2;color:#b91c1c}
+
+.scenario-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.stab{flex-shrink:0;padding:7px 13px;border-radius:20px;font-size:11px;font-weight:600;color:var(--sec);background:var(--card);border:0.5px solid var(--bdr);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
+.stab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.phrase-of-day{background:var(--gold);border-radius:var(--rad);padding:16px;margin-bottom:12px}
+.pod-label{font-size:10px;font-weight:700;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.pod-phrase{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.3}
+.pod-ipa{font-size:12px;color:rgba(0,0,0,.5);margin-bottom:6px;font-style:italic}
+.pod-trans{font-size:13px;color:rgba(0,0,0,.7)}
+.pod-use{font-size:11px;color:rgba(0,0,0,.5);margin-top:6px;font-style:italic}
+
+.pattern-card{background:var(--bg);border-radius:10px;padding:12px;border:0.5px solid var(--bdr);margin-bottom:8px;border-left:3px solid transparent}
+.pc-pat{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.pc-ex{font-size:11px;color:var(--sec);font-style:italic;margin-bottom:6px}
+.pc-uses{font-size:11px;color:var(--muted)}
+
+.context-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cpill{padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--card);font-size:11px;cursor:pointer;color:var(--sec);transition:all .15s;display:flex;align-items:center;gap:5px}
+.cpill:hover{border-color:var(--teal);background:#f0fafb}
+.cpill.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* ── DICTADO ── */
+.mic-ring{width:80px;height:80px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:30px;transition:all .2s;margin:0 auto 12px;display:flex}
+.mic-ring.idle{background:var(--teal);color:#fff}
+.mic-ring.rec{background:var(--mag);color:#fff;animation:pulse-ring 1.2s infinite}
+.transcript-box{min-height:50px;background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;margin-bottom:10px;transition:border-color .2s}
+.transcript-box.active{border-color:var(--teal)}
+.score-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sbr-lbl{font-size:11px;color:var(--sec);width:90px;flex-shrink:0}
+.sbr-track{flex:1;height:7px;background:var(--bdr);border-radius:4px;overflow:hidden}
+.sbr-fill{height:100%;border-radius:4px;transition:width .6s}
+.sbr-val{font-size:11px;font-weight:600;width:32px;text-align:right}
+
+/* ── PERFIL ── */
+.profile-hero{background:var(--navy);border-radius:var(--rad);padding:20px;text-align:center;margin-bottom:14px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--mag);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;margin:0 auto 10px}
+.p-name{font-size:18px;font-weight:600;color:#fff;margin-bottom:2px}
+.p-level{font-size:12px;color:rgba(255,255,255,.55)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat-c{background:var(--card);border:0.5px solid var(--bdr);border-radius:var(--rad);padding:12px 8px;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:var(--navy);display:block}
+.stat-l{font-size:10px;color:var(--sec)}
+.neuro-list{display:flex;flex-direction:column}
+.nr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid var(--bdr)}
+.nr:last-child{border:none}
+.nr-k{font-size:13px;color:var(--txt);display:flex;align-items:center;gap:8px}
+.nr-v{font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;background:#dcfce7;color:#15803d}
+
+/* ── BUTTONS ── */
+.btn{padding:12px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;width:100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-navy-s{background:var(--navy);color:#fff}.btn-navy-s:hover{background:#1a2d5a}
+.btn-mag-s{background:var(--mag);color:#fff}.btn-mag-s:hover{background:#c41e57}
+.btn-teal-s{background:var(--teal);color:#fff}.btn-teal-s:hover{background:#2d6470}
+.btn-ghost{background:transparent;color:var(--sec);border:0.5px solid var(--bdr)}.btn-ghost:hover{background:var(--bg)}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{margin-top:0}
+.btn-sm{padding:8px 14px;border-radius:8px;font-size:12px;width:auto;margin-top:0}
+
+/* ── FEEDBACK ── */
+.fb-box{border-radius:10px;padding:13px 15px;margin-bottom:10px;display:none;animation:fadeUp .25s ease}
+.fb-box.show{display:block}
+.fb-ok{background:#f0fdf4;border:0.5px solid #86efac}
+.fb-ko{background:#fef2f2;border:0.5px solid #fca5a5}
+.fb-part{background:#fff8e8;border:0.5px solid #fde68a}
+.fb-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.fb-ok .fb-title{color:#15803d}.fb-ko .fb-title{color:#b91c1c}.fb-part .fb-title{color:#92400e}
+.fb-body{font-size:12px;color:var(--sec);line-height:1.6}
+
+/* ── UTILS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce-dot{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(228,36,101,.4)}50%{box-shadow:0 0 0 14px rgba(228,36,101,0)}}
+@keyframes dots{0%{content:'...'}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+.fade-in{animation:fadeUp .3s ease}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hdr">
+    <div class="logo"><div class="logodot"></div>LingNeuro</div>
+    <div class="hdr-right">
+      <div class="xp-pill">
+        <div class="xp-bar-w"><div class="xp-bar-f" id="xpFill" style="width:66%"></div></div>
+        <span class="xp-num" id="xpNum">710</span>
+      </div>
+      <div class="streak">🔥<span id="streakN">7</span></div>
+    </div>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <div class="screen active" id="sc-home">
+    <div class="daily-hero" onclick="goTo('ai')">
+      <div class="dh-left">
+        <div class="dh-badge">SPRINT TRIDENTE HOY</div>
+        <div class="dh-title">Conversación cotidiana con IA</div>
+        <div class="dh-sub">Módulo NeuroLenguaje · 25 minutos</div>
+      </div>
+      <div class="dh-timer">
+        <span class="dh-min">25'</span>
+        <span class="dh-lab">min</span>
+      </div>
+    </div>
+
+    <div class="sectitle">Módulos</div>
+    <div class="module-grid">
+      <div class="mod-card" onclick="goTo('neuro')">
+        <div class="mod-accent" style="background:var(--gold)"></div>
+        <span class="mod-icon">🌍</span>
+        <div class="mod-name">NeuroLenguaje</div>
+        <div class="mod-prog">Natural · B1 · 68%</div>
+        <div class="mpbar"><div class="mpfill" style="width:68%;background:var(--gold)"></div></div>
+      </div>
+      <div class="mod-card" onclick="goTo('ai')">
+        <div class="mod-accent" style="background:var(--mag)"></div>
+        <span class="mod-icon">🤖</span>
+        <div class="mod-name">IA Generativa</div>
+        <div class="mod-prog">Frases con Claude · 55%</div>
+        <div class="mpbar"><div class="mpfill" style="width:55%;background:var(--mag)"></div></div>
+      </div>
+      <div class="mod-card" onclick="goTo('dictado')">
+        <div class="mod-accent" style="background:var(--teal)"></div>
+        <span class="mod-icon">🎙️</span>
+        <div class="mod-name">Dictado</div>
+        <div class="mod-prog">Reconocimiento voz · 45%</div>
+        <div class="mpbar"><div class="mpfill" style="width:45%;background:var(--teal)"></div></div>
+      </div>
+      <div class="mod-card locked">
+        <div class="mod-accent" style="background:#ccc"></div>
+        <span class="mod-icon">✍️</span>
+        <div class="mod-name">Escritura libre</div>
+        <div class="mod-prog">🔒 Nivel 5</div>
+        <div class="mpbar"><div class="mpfill" style="width:0%;background:#ccc"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top" style="background:var(--gold)"></div>
+      <div class="phrase-of-day">
+        <div class="pod-label">Frase del día</div>
+        <div class="pod-phrase">"I can't wrap my head around it"</div>
+        <div class="pod-ipa">/aɪ kænt ræp maɪ hɛd əˌraʊnd ɪt/</div>
+        <div class="pod-trans">No consigo entenderlo / No me cabe en la cabeza</div>
+        <div class="pod-use">Uso: cuando algo te resulta difícil de comprender</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NEUROLENGUAJE ══ -->
+  <div class="screen" id="sc-neuro">
+    <div class="scenario-tabs" id="scenTabs"></div>
+
+    <div id="scenContent"></div>
+
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--purple)"></div>
+      <div class="sectitle">Patrones naturales de alto uso</div>
+      <div id="patternList"></div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--gold)"></div>
+      <div class="sectitle">Expresiones idiomáticas del día</div>
+      <div id="idiomList"></div>
+    </div>
+  </div>
+
+  <!-- ══ IA GENERATIVA ══ -->
+  <div class="screen" id="sc-ai">
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--mag)"></div>
+      <div class="sectitle">Generador de frases con Claude</div>
+      <div class="mode-row" id="aiModes">
+        <div class="mmode on" onclick="setAiMode('explain',this)">Explícame</div>
+        <div class="mmode" onclick="setAiMode('translate',this)">Traduce</div>
+        <div class="mmode" onclick="setAiMode('correct',this)">Corrige</div>
+        <div class="mmode" onclick="setAiMode('natural',this)">Hazlo natural</div>
+        <div class="mmode" onclick="setAiMode('context',this)">Contexto real</div>
+      </div>
+      <div class="ai-input-area">
+        <textarea class="ai-input" id="aiInput" placeholder="Escribe en español o inglés..." rows="2" onkeydown="handleAiKey(event)"></textarea>
+        <button class="ai-send-btn" id="aiSendBtn" onclick="sendToAI()">➤</button>
+      </div>
+      <div class="ai-response" id="aiResponse">
+        <span style="color:var(--muted);font-size:13px">Tu respuesta aparecerá aquí...</span>
+      </div>
+      <div class="ai-chips" id="aiChips"></div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--navy)"></div>
+      <div class="sectitle">Sugerencias rápidas</div>
+      <div style="display:flex;flex-direction:column;gap:7px" id="quickSuggs"></div>
+    </div>
+  </div>
+
+  <!-- ══ NEUROLENGUAJE DICTADO ══ -->
+  <div class="screen" id="sc-dictado">
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--teal)"></div>
+      <div class="sectitle">Dictado con reconocimiento de voz</div>
+      <div id="dictExArea"></div>
+      <div style="text-align:center;margin-bottom:10px">
+        <button class="mic-ring idle" id="micBtn" onclick="toggleMic()">🎙️</button>
+      </div>
+      <div class="transcript-box" id="tBox"><span style="color:var(--muted);font-size:13px">Tu voz aparecerá aquí...</span></div>
+      <div id="dictFb" class="fb-box"></div>
+      <div id="scoreSection"></div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-ghost btn-sm" onclick="playDictTarget()">🔊 Escuchar</button>
+        <button class="btn btn-navy-s btn-sm" id="checkDictBtn" onclick="checkDict()" style="display:none">✓ Comprobar</button>
+        <button class="btn btn-teal-s btn-sm" id="nextDictBtn" onclick="nextDict()" style="display:none">→ Siguiente</button>
+      </div>
+    </div>
+    <div class="card fade-in">
+      <div class="card-top" style="background:var(--mag)"></div>
+      <div class="sectitle">Análisis fonético</div>
+      <div id="phonAnalysis"></div>
+    </div>
+  </div>
+
+  <!-- ══ PERFIL ══ -->
+  <div class="screen" id="sc-perfil">
+    <div class="profile-hero">
+      <div class="avatar">S</div>
+      <div class="p-name">Samuel</div>
+      <div class="p-level">Nivel B1 · Explorer · 7 días de racha</div>
+    </div>
+    <div class="stats3">
+      <div class="stat-c"><span class="stat-n">7</span><span class="stat-l">Racha</span></div>
+      <div class="stat-c"><span class="stat-n">187</span><span class="stat-l">Palabras</span></div>
+      <div class="stat-c"><span class="stat-n">91%</span><span class="stat-l">Precisión</span></div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:var(--teal)"></div>
+      <div class="sectitle">Adaptaciones neurodivergente activas</div>
+      <div class="neuro-list">
+        <div class="nr"><span class="nr-k">🎯 TDAH · Sprints 25 min</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">📖 Dislexia · Sílabas color</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">🔤 Fonética IPA visible</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">✨ Altas cap. · Contexto profundo</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">🌍 NeuroLenguaje natural</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">📊 Tracker Notion TRIDENTE</span><span class="nr-v">Activo</span></div>
+        <div class="nr"><span class="nr-k">🎙️ Dictado con feedback fonético</span><span class="nr-v">Activo</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:var(--gold)"></div>
+      <div class="sectitle">Próximo hito</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
+        <span style="font-size:32px">🏆</span>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:2px">200 palabras dominadas</div>
+          <div style="font-size:11px;color:var(--sec);margin-bottom:8px">13 palabras más</div>
+          <div class="mpbar" style="height:7px"><div class="mpfill" style="width:94%;background:var(--gold)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BOTTOM NAV ══ -->
+  <nav class="bnav">
+    <div class="ni active" id="ni-home" onclick="goTo('home')">
+      <span class="ni-icon">🏠</span><span class="ni-lbl">Inicio</span>
+    </div>
+    <div class="ni" id="ni-neuro" onclick="goTo('neuro')">
+      <span class="ni-icon">🌍</span><span class="ni-lbl">Neuro</span><div class="ni-dot"></div>
+    </div>
+    <div class="ni" id="ni-ai" onclick="goTo('ai')">
+      <span class="ni-icon">🤖</span><span class="ni-lbl">IA</span>
+    </div>
+    <div class="ni" id="ni-dictado" onclick="goTo('dictado')">
+      <span class="ni-icon">🎙️</span><span class="ni-lbl">Dictado</span>
+    </div>
+    <div class="ni" id="ni-perfil" onclick="goTo('perfil')">
+      <span class="ni-icon">👤</span><span class="ni-lbl">Perfil</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+// ── STATE ──
+let xp = 710, aiMode = 'explain', dictIdx = 0;
+let recognition = null, isRec = false, dictTranscript = '';
+let phonScores = {};
+
+// ── NAV ──
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sc-'+id).classList.add('active');
+  const ni = document.getElementById('ni-'+id);
+  if(ni) ni.classList.add('active');
+  if(id==='neuro') renderNeuro();
+  if(id==='dictado') renderDictEx();
+}
+
+function addXP(n) {
+  xp += n;
+  document.getElementById('xpNum').textContent = xp;
+  document.getElementById('xpFill').style.width = Math.min(100,Math.round((xp%1000)/10))+'%';
+}
+
+// ══════════════════════════════════════
+// ── NEUROLENGUAJE MODULE ──
+// ══════════════════════════════════════
+const SCENARIOS = [
+  {
+    id:'cafe', icon:'☕', title:'En la cafetería', sub:'Pedir, preguntar, charlar',
+    color:'#C9A84C',
+    conv:[
+      {role:'native', name:'Barista (Tom)', en:"Hey! What can I get you today?", es:"¡Hola! ¿Qué te pongo hoy?"},
+      {role:'user-choose', options:[
+        {en:"Can I get a flat white, please?", es:"¿Me pones un flat white, por favor?", ok:true, tip:"✅ Natural y educado. 'Can I get' es la forma más usada en inglés cotidiano."},
+        {en:"I want coffee.", es:"Quiero café.", ok:false, tip:"⚠️ Gramaticalmente correcto pero suena muy brusco. Añade 'please' o usa 'Can I get'."},
+        {en:"Give me a flat white.", es:"Dame un flat white.", ok:false, tip:"❌ Suena agresivo en contexto de cafetería. Reserva esta forma para amigos muy cercanos."}
+      ]},
+      {role:'native', name:'Barista (Tom)', en:"Sure! For here or to go?", es:"¡Claro! ¿Para tomar aquí o para llevar?"},
+      {role:'user-choose', options:[
+        {en:"To go, please. I'm running late.", es:"Para llevar, por favor. Llego tarde.", ok:true, tip:"✅ Perfecto. 'I'm running late' es una expresión idiomática muy natural."},
+        {en:"To go.", es:"Para llevar.", ok:true, tip:"✅ Válido y directo. En contexto de cafetería ocupada es completamente aceptable."},
+        {en:"I take it away.", es:"Me lo llevo.", ok:false, tip:"❌ Error común. Lo correcto es 'to go' (EEUU) o 'take away' (UK). No 'take it away' en este contexto."}
+      ]},
+      {role:'native', name:'Barista (Tom)', en:"That'll be £3.50. Any name for the cup?", es:"Son 3,50£. ¿Un nombre para el vaso?"},
+    ],
+    patterns:["Can I get a ___?","That'll be ___","For here or to go?","I'm running late","Could you make it extra ___?"]
+  },
+  {
+    id:'medico', icon:'🏥', title:'En la consulta médica', sub:'Síntomas, preguntas, seguimiento',
+    color:'#E42465',
+    conv:[
+      {role:'native', name:'Doctor (Sarah)', en:"So, what brings you in today?", es:"¿Qué le trae por aquí hoy?"},
+      {role:'user-choose', options:[
+        {en:"I've been having headaches for about a week.", es:"Llevo una semana con dolores de cabeza.", ok:true, tip:"✅ 'I've been having' es el present perfect continuous — perfecto para síntomas recientes."},
+        {en:"I have headache since one week.", es:"Tengo dolor de cabeza desde una semana.", ok:false, tip:"❌ Dos errores: 'a headache' (necesita artículo) y 'for a week' (no 'since one week')."},
+        {en:"My head hurts a lot lately.", es:"Me duele mucho la cabeza últimamente.", ok:true, tip:"✅ Alternativa válida y natural. 'Lately' con presente simple funciona bien."}
+      ]},
+      {role:'native', name:'Doctor (Sarah)', en:"I see. On a scale of 1 to 10, how bad is the pain?", es:"Entiendo. Del 1 al 10, ¿cómo de fuerte es el dolor?"},
+      {role:'user-choose', options:[
+        {en:"Around a 6 or 7. It comes and goes.", es:"Sobre un 6 o 7. Va y viene.", ok:true, tip:"✅ 'It comes and goes' es una expresión clínica perfecta para síntomas intermitentes."},
+        {en:"It is 7 of 10 and it is intermittent.", es:"Es un 7 de 10 y es intermitente.", ok:true, tip:"✅ Correcto aunque más formal. 'On a scale of 1 to 10, I'd say a 7' suena más nativo."},
+        {en:"Very much painful, sometimes yes sometimes no.", es:"Muy doloroso, a veces sí a veces no.", ok:false, tip:"❌ Interferencia del español. Di: 'Quite painful. It comes and goes.'"}
+      ]}
+    ],
+    patterns:["I've been having ___ for ___","On a scale of 1 to 10...","It comes and goes","I'd say it's a ___","Is it getting better or worse?"]
+  },
+  {
+    id:'trabajo', icon:'💼', title:'En el trabajo (remoto)', sub:'Reuniones, emails, feedback',
+    color:'#3A7D8C',
+    conv:[
+      {role:'native', name:'Colega (Alex)', en:"Hey, do you have a minute? I wanted to run something by you.", es:"Oye, ¿tienes un minuto? Quería consultarte algo."},
+      {role:'user-choose', options:[
+        {en:"Sure, go ahead!", es:"Claro, ¡adelante!", ok:true, tip:"✅ 'Go ahead' es la respuesta más natural en inglés profesional coloquial."},
+        {en:"Yes, of course. What is it?", es:"Sí, claro. ¿Qué es?", ok:true, tip:"✅ Correcto y educado. Ligeramente más formal que 'go ahead'."},
+        {en:"I have time now, tell me.", es:"Tengo tiempo ahora, dime.", ok:false, tip:"⚠️ Gramaticalmente bien pero suena algo directo. Prefiere 'Sure, what's up?' o 'Of course, go ahead'."}
+      ]},
+      {role:'native', name:'Colega (Alex)', en:"I think we should push back the deadline by a few days. What do you think?", es:"Creo que deberíamos retrasar el plazo unos días. ¿Qué opinas?"},
+      {role:'user-choose', options:[
+        {en:"That makes sense. I think it'll give us more breathing room.", es:"Tiene sentido. Creo que nos dará más margen.", ok:true, tip:"✅ 'Breathing room' = margen de tiempo. Expresión muy usada en entornos profesionales anglosajones."},
+        {en:"I agree. We're a bit behind anyway.", es:"Estoy de acuerdo. De todos modos vamos un poco atrasados.", ok:true, tip:"✅ Natural y honesto. 'A bit behind' = ir con retraso. Muy frecuente."},
+        {en:"Yes, I think the same like you.", es:"Sí, pienso lo mismo que tú.", ok:false, tip:"❌ 'Think the same like you' no es natural. Di: 'I agree' / 'I think so too' / 'That works for me'."}
+      ]}
+    ],
+    patterns:["Do you have a minute?","I wanted to run ___ by you","That makes sense","Push back the deadline","Give us more breathing room"]
+  },
+  {
+    id:'social', icon:'🎉', title:'Vida social', sub:'Amigos, planes, conversación',
+    color:'#534AB7',
+    conv:[
+      {role:'native', name:'Amigo (Jake)', en:"Hey! Long time no see! How have you been?", es:"¡Hola! ¡Cuánto tiempo! ¿Cómo has estado?"},
+      {role:'user-choose', options:[
+        {en:"Not bad, keeping busy! You?", es:"No mal, ¡muy liado! ¿Y tú?", ok:true, tip:"✅ 'Keeping busy' es una respuesta muy nativa. 'Not bad' suena natural y honesto."},
+        {en:"I've been great, honestly. Life's been pretty hectic lately.", es:"He estado genial, la verdad. La vida ha estado bastante agitada últimamente.", ok:true, tip:"✅ Excelente. 'Life's been hectic' suena completamente nativo. 'Honestly' añade naturalidad."},
+        {en:"I am fine, thank you. And you?", es:"Estoy bien, gracias. ¿Y usted?", ok:false, tip:"❌ Suena muy formal y rígido para un amigo. Añade algo: 'I've been good! Crazy busy, but good.'"}
+      ]},
+      {role:'native', name:'Amigo (Jake)', en:"Same! Hey, we should catch up properly. Fancy grabbing a beer sometime?", es:"¡Igual! Oye, deberíamos ponernos al día de verdad. ¿Te apetece tomar una cerveza algún día?"},
+      {role:'user-choose', options:[
+        {en:"Absolutely! I'm free this weekend if that works for you.", es:"¡Por supuesto! Estoy libre este fin de semana si te va bien.", ok:true, tip:"✅ 'If that works for you' es una expresión muy útil y considerada para proponer planes."},
+        {en:"Yeah, for sure! Let's make it happen.", es:"¡Sí, claro! Vamos a hacerlo.", ok:true, tip:"✅ 'Let's make it happen' es entusiasta y nativo. Perfecto entre amigos."},
+        {en:"Yes I want. When do you want?", es:"Sí quiero. ¿Cuándo quieres?", ok:false, tip:"❌ 'I want' suena demasiado directo. Di: 'I'd love to! When were you thinking?'"}
+      ]}
+    ],
+    patterns:["Long time no see!","How have you been?","Keeping busy","Catch up properly","Let's make it happen","If that works for you"]
+  },
+  {
+    id:'tdah', icon:'🧠', title:'Hablar de neurodiversidad', sub:'Comunicar tu perfil en inglés',
+    color:'#E42465',
+    conv:[
+      {role:'native', name:'Compañero (Maya)', en:"You seem really focused when you're into something. How do you manage that?", es:"Pareces muy concentrado cuando algo te interesa. ¿Cómo lo gestionas?"},
+      {role:'user-choose', options:[
+        {en:"I have ADHD, so I tend to hyperfocus on things I find genuinely interesting.", es:"Tengo TDAH, así que tiendo al hiperfoco en cosas que encuentro genuinamente interesantes.", ok:true, tip:"✅ 'Hyperfocus' y 'genuinely interesting' son exactamente los términos clínicos usados en inglés. Perfecto."},
+        {en:"When I'm passionate about something, I can block everything else out. It's called hyperfocus.", es:"Cuando algo me apasiona, puedo bloquear todo lo demás. Se llama hiperfoco.", ok:true, tip:"✅ Excelente. 'Block everything else out' es una expresión idiomática muy usada para describir el hiperfoco."},
+        {en:"I concentrate very much in things I like.", es:"Me concentro mucho en cosas que me gustan.", ok:false, tip:"⚠️ Correcto pero pierde la oportunidad de comunicar tu perfil con precisión. Di: 'I tend to hyperfocus when I'm genuinely engaged.'"}
+      ]},
+      {role:'native', name:'Compañero (Maya)', en:"That's fascinating. Do you find it challenging in day-to-day life?", es:"Eso es fascinante. ¿Te resulta difícil en el día a día?"},
+      {role:'user-choose', options:[
+        {en:"It has its challenges, but I've learned to work with my brain rather than against it.", es:"Tiene sus desafíos, pero he aprendido a trabajar con mi cerebro en lugar de contra él.", ok:true, tip:"✅ 'Work with my brain rather than against it' — frase poderosa y muy usada en comunidades neurodivergentes."},
+        {en:"Sometimes. Executive function can be tricky — things like starting tasks or switching context.", es:"A veces. La función ejecutiva puede ser difícil — cosas como iniciar tareas o cambiar de contexto.", ok:true, tip:"✅ Vocabulario técnico preciso. 'Executive function', 'switching context' son términos exactos."},
+        {en:"Yes, it is difficult sometimes for me.", es:"Sí, a veces es difícil para mí.", ok:false, tip:"⚠️ Grammaticalmente bien pero demasiado vago. Añade especificidad: 'Transitions and task-initiation can be tough.'"}
+      ]}
+    ],
+    patterns:["I tend to hyperfocus on ___","Work with my brain rather than against it","Executive function can be tricky","I've learned to ___","It has its challenges but ___"]
+  }
+];
+
+const IDIOMS = [
+  {phrase:"It rings a bell", ipa:"/ɪt rɪŋz ə bɛl/", es:"Me suena / Lo recuerdo vagamente", use:"'Does the name Sarah ring a bell?'"},
+  {phrase:"I'm on the fence", ipa:"/aɪm ɒn ðə fɛns/", es:"Estoy indeciso / No me decido", use:"'I'm on the fence about switching jobs.'"},
+  {phrase:"It slipped my mind", ipa:"/ɪt slɪpt maɪ maɪnd/", es:"Se me fue de la cabeza / Se me olvidó", use:"'Sorry I forgot — it completely slipped my mind.'"},
+  {phrase:"Bear with me", ipa:"/bɛr wɪð miː/", es:"Ten paciencia conmigo / Espera un momento", use:"'Bear with me, I'm just looking this up.'"},
+  {phrase:"I can't wrap my head around it", ipa:"/aɪ kænt ræp maɪ hɛd/", es:"No consigo entenderlo", use:"'Quantum physics — I just can't wrap my head around it.'"}
+];
+
+const PATTERNS = [
+  {pat:"I've been ___ -ing for ___", ex:"I've been studying English for 3 months.", uses:"Duración de acciones recientes", color:"var(--teal)"},
+  {pat:"I tend to ___", ex:"I tend to overthink things.", uses:"Hábitos personales / rasgos de carácter", color:"var(--mag)"},
+  {pat:"What do you make of ___?", ex:"What do you make of this situation?", uses:"Pedir opinión de forma natural", color:"var(--gold)"},
+  {pat:"It turns out ___", ex:"It turns out she was right all along.", uses:"Revelar algo sorprendente", color:"var(--purple)"},
+  {pat:"I was wondering if ___", ex:"I was wondering if you could help me.", uses:"Peticiones educadas e indirectas", color:"var(--navy)"}
+];
+
+let currentScen = 0, convStep = 0, replyLocked = false;
+
+function renderNeuro() {
+  const tabs = document.getElementById('scenTabs');
+  tabs.innerHTML = SCENARIOS.map((s,i)=>`
+    <div class="stab ${i===currentScen?'on':''}" onclick="setScen(${i})" style="${i===currentScen?'border-color:'+s.color+';background:'+s.color:''}">
+      ${s.icon} ${s.title.split(' ')[1]||s.title}
+    </div>`).join('');
+
+  renderScenario();
+
+  document.getElementById('patternList').innerHTML = PATTERNS.map(p=>`
+    <div class="pattern-card" style="border-left-color:${p.color}">
+      <div class="pc-pat">${p.pat}</div>
+      <div class="pc-ex">"${p.ex}"</div>
+      <div class="pc-uses">${p.uses}</div>
+    </div>`).join('');
+
+  document.getElementById('idiomList').innerHTML = IDIOMS.map(id=>`
+    <div style="padding:11px 0;border-bottom:0.5px solid var(--bdr)">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:3px">
+        <span style="font-size:14px;font-weight:700;color:var(--navy)">${id.phrase}</span>
+        <span style="font-size:11px;color:var(--sec);font-style:italic">${id.ipa}</span>
+        <button style="background:none;border:none;cursor:pointer;font-size:13px" onclick="speakText('${id.phrase}')">🔊</button>
+      </div>
+      <div style="font-size:12px;color:var(--sec);margin-bottom:2px">${id.es}</div>
+      <div style="font-size:11px;color:var(--muted);font-style:italic">${id.use}</div>
+    </div>`).join('');
+}
+
+function setScen(i) { currentScen=i; convStep=0; replyLocked=false; renderNeuro(); }
+
+function renderScenario() {
+  const sc = SCENARIOS[currentScen];
+  convStep = 0; replyLocked = false;
+  const el = document.getElementById('scenContent');
+  el.innerHTML = `
+    <div class="scenario-header fade-in" style="margin-bottom:14px">
+      <span class="sc-emoji">${sc.icon}</span>
+      <div class="sc-title">${sc.title}</div>
+      <div class="sc-sub">${sc.sub}</div>
+      <div class="sc-badge"><span class="sc-badge-num">${sc.conv.filter(c=>c.role==='user-choose').length}</span><span class="sc-badge-lab">turnos</span></div>
+    </div>
+    <div class="card fade-in">
+      <div class="card-top" style="background:${sc.color}"></div>
+      <div class="sectitle">Conversación situacional</div>
+      <div class="conversation" id="convBubbles"></div>
+      <div id="replyArea"></div>
+    </div>`;
+  advanceConv();
+}
+
+function advanceConv() {
+  const sc = SCENARIOS[currentScen];
+  const bubbles = document.getElementById('convBubbles');
+  const replyArea = document.getElementById('replyArea');
+  if(!bubbles || !replyArea) return;
+
+  while(convStep < sc.conv.length) {
+    const step = sc.conv[convStep];
+    if(step.role === 'native') {
+      const b = document.createElement('div');
+      b.className = 'bubble native';
+      b.innerHTML = `<div class="b-name">${step.name}</div>
+        <div>${step.en} <button class="b-audio-btn" onclick="speakText('${step.en.replace(/'/g,"\\'")}')">🔊</button></div>
+        <div class="b-trans">${step.es}</div>`;
+      bubbles.appendChild(b);
+      convStep++;
+    } else if(step.role === 'user-choose') {
+      replyArea.innerHTML = renderOptions(step.options, convStep);
+      bubbles.scrollTop = bubbles.scrollHeight;
+      return;
+    }
+  }
+  replyArea.innerHTML = `<div class="fb-box fb-ok show"><div class="fb-title">🎉 ¡Escena completada! +30 XP</div><div class="fb-body">Has completado esta situación real. Practica otra o repite para automatizar las respuestas.</div></div>
+    <button class="btn btn-teal-s" onclick="setScen(${(currentScen+1)%SCENARIOS.length})">Siguiente escenario →</button>`;
+  addXP(30);
+  bubbles.scrollTop = bubbles.scrollHeight;
+}
+
+function renderOptions(opts, stepIdx) {
+  return `<div class="reply-options" id="opts-${stepIdx}">` +
+    opts.map((o,i)=>`<button class="reply-opt" onclick="pickOption(${stepIdx},${i})">
+      <div class="ro-eng">${o.en}</div>
+      <div class="ro-esp">${o.es}</div>
+    </button>`).join('') + `</div>`;
+}
+
+function pickOption(stepIdx, optIdx) {
+  if(replyLocked) return;
+  replyLocked = true;
+  const sc = SCENARIOS[currentScen];
+  const step = sc.conv[stepIdx];
+  const opt = step.options[optIdx];
+  const container = document.getElementById('opts-'+stepIdx);
+  if(!container) return;
+
+  container.querySelectorAll('.reply-opt').forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i===optIdx) btn.classList.add(opt.ok?'selected-ok':'selected-ko');
+    const fb = document.createElement('div');
+    fb.className = 'ro-feedback ' + (i===optIdx ? (opt.ok?'ok':'ko') : '');
+    if(i===optIdx) fb.textContent = step.options[i].tip;
+    btn.appendChild(fb);
+  });
+
+  const bubbles = document.getElementById('convBubbles');
+  const b = document.createElement('div');
+  b.className = 'bubble user';
+  b.innerHTML = `<div class="b-name">Tú</div><div>${opt.en} <button class="b-audio-btn" onclick="speakText('${opt.en.replace(/'/g,"\\'")}')">🔊</button></div>`;
+  bubbles.appendChild(b);
+  addXP(opt.ok?15:5);
+
+  setTimeout(()=>{
+    convStep = stepIdx + 1;
+    replyLocked = false;
+    advanceConv();
+  }, 1400);
+}
+
+function speakText(text) {
+  if(window.speechSynthesis) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=0.72; u.pitch=1;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ══════════════════════════════════════
+// ── AI MODULE (Anthropic API) ──
+// ══════════════════════════════════════
+const AI_MODES = {
+  explain: {label:"Explícame", sys:"Eres un tutor de inglés para hispanohablantes neurodivergentes (TDAH, dislexia, altas capacidades). El usuario escribe algo en español o inglés. Explica su significado en inglés de forma natural, muestra cómo usarlo en contexto real, da la transcripción IPA silábica con sílabas marcadas en formato [sil1·SIL2·sil3], y un ejemplo en una situación cotidiana. Responde siempre en español. Sé breve y concreto (máx 120 palabras)."},
+  translate: {label:"Traduce", sys:"Eres un tutor de inglés. El usuario escribe en español. Tradúcelo al inglés de la forma más natural posible (no literal). Muestra 2-3 alternativas con diferente registro (formal/informal/coloquial). Para cada una indica cuándo usarla. Añade la pronunciación IPA de la más recomendada. Responde en español. Breve (máx 120 palabras)."},
+  correct: {label:"Corrige", sys:"Eres un tutor de inglés amigable para neurodivergentes. El usuario escribe una frase en inglés que puede tener errores. Identifica los errores, explica POR QUÉ son errores (interferencia del español, falso amigo, etc.) y da la versión corregida. Sé empático. Responde en español. Breve (máx 100 palabras)."},
+  natural: {label:"Hazlo natural", sys:"Eres un tutor de inglés. El usuario escribe una frase en inglés correcta pero quizás no muy natural para hablantes nativos. Reformúlala para que suene completamente nativa, explica la diferencia y da el contexto de uso. Responde en español. Breve (máx 100 palabras)."},
+  context: {label:"Contexto real", sys:"Eres un tutor de inglés. El usuario escribe una palabra o expresión en inglés o español. Muéstrale 3 situaciones cotidianas reales donde usaría esa expresión (cafetería, trabajo, médico, etc.) con diálogo breve. Añade qué NO decir (error común). Responde en español. Breve (máx 150 palabras)."}
+};
+
+const QUICK_SUGGS = [
+  "¿Cómo digo 'se me olvidó' de forma natural?",
+  "Traduce: 'Llevo una semana sin dormir bien'",
+  "Corrige: 'I am very agree with you'",
+  "¿Cómo pido un favor de forma educada en inglés?",
+  "Contexto real: 'Actually'",
+  "Hazlo natural: 'I want to know if you can help me'"
+];
+
+function setAiMode(m, el) {
+  aiMode = m;
+  document.querySelectorAll('.mmode').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('aiInput').placeholder = {
+    explain:"Escribe una palabra o frase...",
+    translate:"Escribe en español...",
+    correct:"Escribe tu frase en inglés...",
+    natural:"Escribe tu frase en inglés...",
+    context:"Escribe una expresión..."
+  }[m]||"Escribe aquí...";
+}
+
+function handleAiKey(e) {
+  if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendToAI(); }
+}
+
+async function sendToAI() {
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const btn = document.getElementById('aiSendBtn');
+  const resp = document.getElementById('aiResponse');
+  const chipsEl = document.getElementById('aiChips');
+  btn.disabled = true;
+  input.value = '';
+  chipsEl.innerHTML = '';
+
+  resp.innerHTML = `<div class="thinking-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+
+  const mode = AI_MODES[aiMode];
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system: mode.sys + " Al final añade siempre 3 sugerencias de seguimiento como JSON: {\"chips\":[\"...\",\"...\",\"...\"]}",
+        messages:[{role:'user',content:text}]
+      })
+    });
+    const data = await res.json();
+    const full = data.content?.[0]?.text || 'Sin respuesta.';
+
+    let body = full, chips = [];
+    const jsonMatch = full.match(/\{"chips":\s*\[([^\]]+)\]\}/);
+    if(jsonMatch) {
+      try {
+        const parsed = JSON.parse(jsonMatch[0]);
+        chips = parsed.chips || [];
+        body = full.replace(jsonMatch[0],'').trim();
+      } catch(e){}
+    }
+
+    resp.innerHTML = formatAIResponse(body, aiMode);
+    addXP(10);
+
+    if(chips.length) {
+      chipsEl.innerHTML = chips.map(c=>`<div class="chip" onclick="quickAsk('${c.replace(/'/g,"\\'")}')">💬 ${c}</div>`).join('');
+    }
+  } catch(e) {
+    resp.innerHTML = `<span style="color:var(--mag);font-size:13px">Error de conexión. Verifica tu red e inténtalo de nuevo.</span>`;
+  }
+  btn.disabled = false;
+}
+
+function formatAIResponse(text, mode) {
+  text = text.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  text = text.replace(/\/([^/]+)\//g,'<em style="color:var(--teal)">/$1/</em>');
+  text = text.replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');
+  return `<p>${text}</p>`;
+}
+
+function quickAsk(txt) {
+  document.getElementById('aiInput').value = txt;
+  sendToAI();
+}
+
+function renderQuickSuggs() {
+  document.getElementById('quickSuggs').innerHTML = QUICK_SUGGS.map(s=>`
+    <button style="text-align:left;background:var(--bg);border:0.5px solid var(--bdr);border-radius:9px;padding:10px 13px;cursor:pointer;font-size:12px;color:var(--txt);transition:all .15s;display:flex;align-items:center;gap:8px"
+      onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--bdr)'"
+      onclick="quickAsk('${s.replace(/'/g,"\\'")}')">
+      <span style="font-size:16px">💬</span> ${s}
+    </button>`).join('');
+}
+
+// ══════════════════════════════════════
+// ── DICTADO MODULE ──
+// ══════════════════════════════════════
+const DICT_EXS = [
+  {emoji:'🌍', hint:'Situación: llegas tarde a una reunión', target:'I apologise for being late. I got caught in traffic.', ipa:'/aɪ əˈpɒl.ə.dʒaɪz fər ˈbiː.ɪŋ leɪt/'},
+  {emoji:'☕', hint:'Situación: pides en la cafetería', target:"Can I get a flat white to go, please?", ipa:'/kæn aɪ ɡɛt ə flæt waɪt tə ɡəʊ/'},
+  {emoji:'💊', hint:'Situación: en la farmacia', target:"I've been prescribed this medication. Could you check if you have it?", ipa:'/aɪv bɪn prɪˈskraɪbd ðɪs ˌmɛd.ɪˈkeɪ.ʃən/'},
+  {emoji:'📞', hint:'Situación: dejando un mensaje de voz', target:"Hi, it's Samuel. Could you give me a call when you get a chance?", ipa:'/haɪ ɪts ˈsæm.ju.əl/'},
+  {emoji:'🧠', hint:'Situación: explicando el TDAH', target:"I tend to hyperfocus when I'm genuinely engaged with something.", ipa:'/aɪ tɛnd tə ˈhaɪ.pə.fəʊ.kəs/'},
+  {emoji:'🏥', hint:'Situación: en la consulta', target:"I've been having trouble sleeping for about two weeks now.", ipa:'/aɪv bɪn ˈhæv.ɪŋ ˈtrʌb.əl ˈsliː.pɪŋ/'}
+];
+
+function renderDictEx() {
+  const ex = DICT_EXS[dictIdx];
+  document.getElementById('dictExArea').innerHTML = `
+    <div style="background:var(--navy);border-radius:10px;padding:16px;margin-bottom:14px;text-align:center">
+      <span style="font-size:44px;display:block;margin-bottom:8px">${ex.emoji}</span>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:6px">${ex.hint}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);font-style:italic">${ex.ipa}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px">Ejercicio ${dictIdx+1} / ${DICT_EXS.length}</div>
+    </div>`;
+  const fb = document.getElementById('dictFb');
+  fb.className = 'fb-box'; fb.innerHTML = '';
+  document.getElementById('checkDictBtn').style.display = 'none';
+  document.getElementById('nextDictBtn').style.display = 'none';
+  document.getElementById('tBox').innerHTML = '<span style="color:var(--muted);font-size:13px">Tu voz aparecerá aquí...</span>';
+  document.getElementById('tBox').classList.remove('active');
+  dictTranscript = '';
+  if(!document.getElementById('scoreSection').innerHTML) {
+    document.getElementById('scoreSection').innerHTML = '';
+  }
+}
+
+function playDictTarget() {
+  speakText(DICT_EXS[dictIdx].target);
+}
+
+function toggleMic() {
+  if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    document.getElementById('tBox').innerHTML = '<span style="color:var(--mag);font-size:13px">Requiere Chrome para reconocimiento de voz.</span>';
+    return;
+  }
+  if(isRec) { recognition.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.onstart = () => {
+    isRec = true;
+    document.getElementById('micBtn').className = 'mic-ring rec';
+    document.getElementById('micBtn').textContent = '⏹';
+  };
+  recognition.onresult = (e) => {
+    let t = '';
+    for(let i=e.resultIndex;i<e.results.length;i++) t += e.results[i][0].transcript;
+    const tBox = document.getElementById('tBox');
+    tBox.innerHTML = '<span style="color:var(--txt)">' + t + '</span>';
+    tBox.classList.add('active');
+    if(e.results[e.results.length-1].isFinal) dictTranscript = t.trim().toLowerCase();
+  };
+  recognition.onend = () => {
+    isRec = false;
+    document.getElementById('micBtn').className = 'mic-ring idle';
+    document.getElementById('micBtn').textContent = '🎙️';
+    if(dictTranscript) document.getElementById('checkDictBtn').style.display = 'flex';
+  };
+  recognition.onerror = () => {
+    isRec = false;
+    document.getElementById('micBtn').className = 'mic-ring idle';
+    document.getElementById('micBtn').textContent = '🎙️';
+  };
+  recognition.start();
+}
+
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i===0?j:j===0?i:0));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j],d[i][j-1],d[i-1][j-1]);return d[m][n];}
+
+function simScore(said, target) {
+  said = said.toLowerCase().replace(/[^a-z\s]/g,'').trim();
+  target = target.toLowerCase().replace(/[^a-z\s]/g,'').trim();
+  if(said===target) return 100;
+  const sw=said.split(/\s+/), tw=target.split(/\s+/);
+  let matches=0;
+  tw.forEach(w=>{ if(sw.some(s=>s===w||lev(s,w)<=1)) matches++; });
+  return Math.round((matches/Math.max(sw.length,tw.length))*100);
+}
+
+function checkDict() {
+  if(!dictTranscript) return;
+  const ex = DICT_EXS[dictIdx];
+  const pct = simScore(dictTranscript, ex.target);
+  const fb = document.getElementById('dictFb');
+
+  if(!phonScores[ex.target]) phonScores[ex.target]={best:0,tries:0};
+  phonScores[ex.target].tries++;
+  phonScores[ex.target].best = Math.max(phonScores[ex.target].best, pct);
+
+  if(pct >= 80) {
+    fb.className = 'fb-box fb-ok show';
+    fb.innerHTML = `<div class="fb-title">✅ Excelente · ${pct}% · +25 XP</div><div class="fb-body">Pronunciación clara y natural. "${ex.target}"</div>`;
+    addXP(25);
+  } else if(pct >= 55) {
+    fb.className = 'fb-box fb-part show';
+    fb.innerHTML = `<div class="fb-title">🎯 Bien encaminado · ${pct}%  · +10 XP</div><div class="fb-body">Objetivo: <em>"${ex.target}"</em><br>Escucha y repite 2-3 veces para automatizar.</div>`;
+    addXP(10);
+  } else {
+    fb.className = 'fb-box fb-ko show';
+    fb.innerHTML = `<div class="fb-title">🔄 Sigue practicando · ${pct}%</div><div class="fb-body">Objetivo: <em>"${ex.target}"</em><br>${ex.ipa}<br>Escucha primero y luego intenta.</div>`;
+    addXP(5);
+  }
+
+  renderPhonAnalysis();
+  document.getElementById('checkDictBtn').style.display = 'none';
+  document.getElementById('nextDictBtn').style.display = 'flex';
+}
+
+function nextDict() {
+  dictIdx = (dictIdx+1) % DICT_EXS.length;
+  renderDictEx();
+}
+
+function renderPhonAnalysis() {
+  const entries = Object.entries(phonScores);
+  if(!entries.length) return;
+  const el = document.getElementById('phonAnalysis');
+  el.innerHTML = entries.slice(0,6).map(([word, data])=>{
+    const pct = data.best;
+    const col = pct>=80?'var(--green)':pct>=55?'#eab308':'var(--mag)';
+    const label = word.length > 28 ? word.substring(0,28)+'...' : word;
+    return `<div class="score-bar-row">
+      <span class="sbr-lbl" title="${word}">${label}</span>
+      <div class="sbr-track"><div class="sbr-fill" style="width:${pct}%;background:${col}"></div></div>
+      <span class="sbr-val" style="color:${col}">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+// ── INIT ──
+renderQuickSuggs();
+renderNeuro();
+renderDictEx();
+renderPhonAnalysis();
+</script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingNeuro · Endolingüística — Módulo Meulemans-Elias</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1B3C;--mag:#E42465;--teal:#3A7D8C;--gold:#C9A84C;
+  --endo:#7B4F9E;--endo-light:#F0EAF8;--endo-mid:#C4A8E0;
+  --green:#22c55e;--bg:#f4f4f2;--card:#fff;
+  --txt:#1a1a18;--sec:#5a5a57;--muted:#8a8a87;
+  --bdr:rgba(0,0,0,0.09);--rad:12px;
+}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:var(--txt)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:80px}
+
+/* HEADER */
+.hdr{background:var(--endo);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:15px;font-weight:600;color:#fff;line-height:1.2}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.6);display:block}
+.hdr-badge{background:rgba(255,255,255,.15);border-radius:20px;padding:5px 11px;font-size:11px;color:#fff;font-weight:500}
+
+/* HERO */
+.hero{background:var(--endo);padding:0 18px 24px;margin-bottom:16px}
+.hero-card{background:rgba(255,255,255,.1);border-radius:var(--rad);padding:18px;border:0.5px solid rgba(255,255,255,.2)}
+.hero-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:14px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:6px}
+.hpill{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 11px;font-size:11px;color:rgba(255,255,255,.9);font-weight:500}
+
+/* TABS */
+.tabs{display:flex;gap:1px;background:var(--bdr);border-radius:12px;overflow:hidden;margin:0 16px 16px;padding:3px;background:rgba(0,0,0,.06)}
+.tab{flex:1;padding:8px 4px;border-radius:9px;font-size:11px;font-weight:600;color:var(--sec);text-align:center;cursor:pointer;transition:all .2s;line-height:1.3}
+.tab.on{background:var(--card);color:var(--endo);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* CARDS */
+.pad{padding:0 16px}
+.card{background:var(--card);border:0.5px solid var(--bdr);border-radius:var(--rad);padding:16px;margin-bottom:12px}
+.card-top{height:3px;border-radius:var(--rad) var(--rad) 0 0;margin:-16px -16px 14px -16px}
+.stitle{font-size:10px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+
+/* ── CÓDIGOS CONSONÁNTICOS ── */
+.code-hero{background:var(--endo);border-radius:var(--rad);padding:20px;text-align:center;margin-bottom:14px}
+.code-display{font-size:52px;font-weight:900;color:#fff;letter-spacing:12px;margin-bottom:6px;font-family:monospace}
+.code-type{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px}
+.code-name{font-size:14px;color:rgba(255,255,255,.9);font-weight:500}
+
+.lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}.lang-grid.five{grid-template-columns:repeat(3,1fr)}
+.lang-card{border-radius:10px;padding:13px;border:0.5px solid var(--bdr);background:var(--bg)}
+.lang-flag{font-size:20px;margin-bottom:5px;display:block}
+.lang-name{font-size:10px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.lang-word{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:2px;letter-spacing:1px}
+.lang-cons{font-size:11px;margin-bottom:4px}
+.cons-span{font-weight:900;font-size:13px}
+.lang-ipa{font-size:10px;color:var(--muted);font-style:italic}
+.lang-play{background:none;border:none;cursor:pointer;font-size:13px;margin-left:4px;opacity:.6}
+.lang-play:hover{opacity:1}
+
+.law-box{background:var(--endo-light);border:0.5px solid var(--endo-mid);border-radius:10px;padding:14px;margin-bottom:12px}
+.law-title{font-size:12px;font-weight:700;color:var(--endo);margin-bottom:6px}
+.law-body{font-size:12px;color:var(--txt);line-height:1.7}
+.law-ex{background:white;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;font-family:monospace;color:var(--navy);line-height:1.8}
+
+.code-nav{display:flex;gap:8px;margin-bottom:14px}
+.cnav-btn{flex:1;padding:10px;border-radius:9px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.cnav-prev{background:var(--bg);color:var(--sec);border:0.5px solid var(--bdr)}
+.cnav-prev:hover{background:var(--endo-light)}
+.cnav-next{background:var(--endo);color:#fff}
+.cnav-next:hover{background:#6a3d8e}
+.code-dots{display:flex;gap:5px;justify-content:center;margin-bottom:10px}
+.cdot{width:7px;height:7px;border-radius:50%;background:var(--bdr);transition:background .2s}
+.cdot.on{background:var(--endo)}
+
+/* ── EQUIVALENCIAS C/L/T → G/R/M ── */
+.equiv-table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.equiv-table th{font-size:10px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;text-align:left;border-bottom:1.5px solid var(--bdr)}
+.equiv-table td{padding:10px;font-size:13px;border-bottom:0.5px solid var(--bdr);vertical-align:middle}
+.equiv-table tr:last-child td{border:none}
+.rom-letter{font-size:22px;font-weight:900;color:var(--mag);background:#fff0f5;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.ger-letter{font-size:22px;font-weight:900;color:var(--teal);background:#e1f5ee;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.arrow{color:var(--muted);font-size:16px;padding:0 6px}
+.equiv-words{font-size:11px;color:var(--sec);line-height:1.7}
+.equiv-hl-rom{color:var(--mag);font-weight:700}
+.equiv-hl-ger{color:var(--teal);font-weight:700}
+
+.family-map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.fam-card{border-radius:10px;padding:14px;border:0.5px solid var(--bdr)}
+.fam-rom{background:#fff0f5;border-color:#f4c0d1}
+.fam-ger{background:#e1f5ee;border-color:#9FE1CB}
+.fam-title{font-size:11px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.fam-rom .fam-title{color:var(--mag)}
+.fam-ger .fam-title{color:var(--teal)}
+.fam-langs{display:flex;flex-direction:column;gap:4px}
+.fam-lang{font-size:12px;color:var(--txt);display:flex;align-items:center;gap:6px}
+.fam-dot{width:5px;height:5px;border-radius:50%}
+
+/* ── MODO PATRÓN PROFUNDO ── */
+.input-area{display:flex;gap:8px;margin-bottom:12px}
+.word-input{flex:1;padding:10px 14px;border-radius:10px;border:1.5px solid var(--bdr);font-size:14px;font-family:inherit;transition:border-color .2s;background:var(--bg)}
+.word-input:focus{outline:none;border-color:var(--endo)}
+.analyze-btn{padding:10px 16px;border-radius:10px;background:var(--endo);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.analyze-btn:hover{background:#6a3d8e}
+.analyze-btn:disabled{background:var(--bdr);cursor:not-allowed}
+
+.analysis-result{background:var(--bg);border:0.5px solid var(--bdr);border-radius:10px;padding:14px;min-height:80px;font-size:13px;line-height:1.7}
+.ar-loading{display:flex;gap:5px;padding:4px 0}
+.ar-dot{width:7px;height:7px;border-radius:50%;background:var(--endo);animation:bounce-d .9s infinite}
+.ar-dot:nth-child(2){animation-delay:.15s}
+.ar-dot:nth-child(3){animation-delay:.3s}
+
+.ar-word{font-size:22px;font-weight:700;color:var(--navy);letter-spacing:2px;margin-bottom:6px}
+.ar-code{display:inline-block;background:var(--endo);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;font-family:monospace;letter-spacing:2px}
+.ar-langs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.ar-lang{background:var(--card);border-radius:8px;padding:8px 10px;border:0.5px solid var(--bdr)}
+.ar-lang-flag{font-size:14px;margin-bottom:2px}
+.ar-lang-word{font-size:14px;font-weight:700;color:var(--navy)}
+.ar-lang-note{font-size:10px;color:var(--sec);font-style:italic}
+.ar-tip{background:var(--endo-light);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--endo);line-height:1.6;border:0.5px solid var(--endo-mid)}
+
+/* ── EJERCICIO RITMO ── */
+.rhythm-display{background:var(--navy);border-radius:var(--rad);padding:20px;text-align:center;margin-bottom:14px}
+.rhythm-word{font-size:28px;font-weight:700;color:#fff;letter-spacing:4px;margin-bottom:8px;font-family:monospace}
+.rhythm-cons{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.rcons{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;transition:all .2s}
+.rcons.endo{background:var(--endo);color:#fff}
+.rcons.neutral{background:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+.rcons.active{background:var(--gold);color:var(--navy);transform:scale(1.2)}
+.rhythm-ipa{font-size:12px;color:rgba(255,255,255,.5);font-style:italic}
+
+.rhythm-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ropt{background:var(--card);border:1.5px solid var(--bdr);border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:all .15s}
+.ropt:hover:not(:disabled){border-color:var(--endo);background:var(--endo-light)}
+.ropt.correct{border-color:var(--green);background:#f0fdf4}
+.ropt.wrong{border-color:var(--mag);background:#fff0f5}
+.ropt:disabled{cursor:not-allowed}
+.ropt-word{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ropt-lang{font-size:10px;color:var(--sec);text-transform:uppercase;letter-spacing:.5px}
+.ropt-fb{font-size:10px;margin-top:5px;font-weight:600}
+.ropt-fb.ok{color:#15803d}
+.ropt-fb.ko{color:#b91c1c}
+
+.fb-box{border-radius:10px;padding:12px 14px;margin-bottom:10px;display:none}
+.fb-box.show{display:block;animation:fadeUp .25s ease}
+.fb-ok{background:#f0fdf4;border:0.5px solid #86efac}
+.fb-ko{background:#fef2f2;border:0.5px solid #fca5a5}
+.fb-part{background:var(--endo-light);border:0.5px solid var(--endo-mid)}
+.fb-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.fb-ok .fb-title{color:#15803d}
+.fb-ko .fb-title{color:#b91c1c}
+.fb-part .fb-title{color:var(--endo)}
+.fb-body{font-size:12px;color:var(--sec);line-height:1.6}
+
+.btn{padding:12px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
+.btn-endo{background:var(--endo);color:#fff}.btn-endo:hover{background:#6a3d8e}
+.btn-ghost{background:transparent;color:var(--sec);border:0.5px solid var(--bdr)}.btn-ghost:hover{background:var(--bg)}
+.btn-row{display:flex;gap:8px}.btn-row .btn{margin-top:0}
+
+/* CATALAN BRIDGE */
+.cat-bridge{background:linear-gradient(135deg,#c41e57 0%,#7B4F9E 50%,#3A7D8C 100%);border-radius:var(--rad);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.cat-bridge::before{content:'🌉';position:absolute;right:14px;top:14px;font-size:40px;opacity:.3}
+.cat-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.cat-sub{font-size:12px;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:12px}
+.cat-chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cat-node{background:rgba(255,255,255,.15);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;color:#fff}
+.cat-arrow{color:rgba(255,255,255,.5);font-size:14px}
+.cat-node.anchor{background:rgba(255,255,255,.3);border:1.5px solid rgba(255,255,255,.6)}
+
+/* PROGRESS */
+.prog-bar{height:6px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;border-radius:3px;background:var(--endo);transition:width .6s}
+.prog-label{font-size:11px;color:var(--sec);display:flex;justify-content:space-between}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:480px;max-width:100%;background:var(--card);border-top:0.5px solid var(--bdr);display:flex;z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;cursor:pointer;transition:opacity .15s}
+.ni:hover{opacity:.7}
+.ni.active .ni-lbl{color:var(--endo);font-weight:700}
+.ni.active .ni-icon{transform:scale(1.1)}
+.ni-icon{font-size:19px;line-height:1}
+.ni-lbl{font-size:10px;color:var(--sec)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce-d{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulse-cons{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hdr">
+  <div class="logo">
+    <div class="logo-icon">🧬</div>
+    <div class="logo-text">LingNeuro · Endolingüística
+      <span class="logo-sub">Método Meulemans-Elias · Punto cerebral derecho</span>
+    </div>
+  </div>
+  <div class="hdr-badge">Hemisferio ✦ derecho</div>
+</div>
+
+<div class="hero">
+  <div class="hero-card">
+    <div class="hero-title">Ciencia del lenguaje interior</div>
+    <div class="hero-sub">Los códigos consonánticos binarios y ternarios activan el <strong>Punto de Meulemans</strong> — el área del cerebro donde residen el aprendizaje holístico, la musicalidad y el razonamiento integrador. Para TDAH + dislexia, este es el canal correcto.</div>
+    <div class="hero-pills">
+      <span class="hpill">🧠 Hemisferio derecho</span>
+      <span class="hpill">🎵 Ritmo consonántico</span>
+      <span class="hpill">🌐 10 lenguas en paralelo</span>
+      <span class="hpill">🏛️ Catalán como puente</span>
+      <span class="hpill">🇸🇪 Sueco B activo</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab on" onclick="switchTab('codigos',this)">Códigos</div>
+  <div class="tab" onclick="switchTab('equiv',this)">Equivalencias</div>
+  <div class="tab" onclick="switchTab('patron',this)">Análisis IA</div>
+  <div class="tab" onclick="switchTab('ritmo',this)">Ejercicio</div>
+</div>
+
+<!-- ══ CÓDIGOS CONSONÁNTICOS ══ -->
+<div id="sc-codigos" class="pad">
+
+  <div class="code-hero" id="codeHero">
+    <div class="code-type" id="codeType">Código binario</div>
+    <div class="code-display" id="codeDisplay">T·R</div>
+    <div class="code-name" id="codeName">Tierra / Suelo / Mundo material</div>
+  </div>
+
+  <div class="code-dots" id="codeDots"></div>
+
+  <div class="card">
+    <div class="card-top" style="background:var(--endo)"></div>
+    <div class="stitle">Manifestaciones en 4 lenguas</div>
+    <div class="lang-grid" id="langGrid"></div>
+
+    <div class="law-box" id="lawBox">
+      <div class="law-title" id="lawTitle">⚖️ Primera ley: Inversión del binario</div>
+      <div class="law-body" id="lawBody"></div>
+      <div class="law-ex" id="lawEx"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">Nota neurológica</div>
+    <div style="font-size:12px;color:var(--sec);line-height:1.7;background:var(--endo-light);padding:12px;border-radius:8px;border:0.5px solid var(--endo-mid)">
+      🧠 Cada vez que identificas un código consonántico, estás estimulando el <strong>Punto de Meulemans</strong> (3ª circunvolución frontal derecha). Este punto procesa el <em>ritmo consonántico</em> como momentos rítmicos significativos — no como letras aisladas. Para perfiles con dislexia: esto bypassa el canal fonológico izquierdo que genera los errores de decodificación.
+    </div>
+  </div>
+
+  <div class="code-nav">
+    <button class="cnav-btn cnav-prev" onclick="prevCode()">← Anterior</button>
+    <button class="cnav-btn cnav-next" onclick="nextCode()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ══ EQUIVALENCIAS CLT → GRM ══ -->
+<div id="sc-equiv" class="pad" style="display:none">
+
+  <div class="card">
+    <div class="card-top" style="background:var(--mag)"></div>
+    <div class="stitle">Ley de equivalencias románico-germánicas</div>
+    <div class="law-box" style="margin-bottom:14px">
+      <div class="law-title">📐 La ley de transformación C·L·T → G·R·M</div>
+      <div class="law-body">En las lenguas románicas, las consonantes C, L y T corresponden sistemáticamente a las consonantes G, R y M en las lenguas germánicas. Esta no es una coincidencia histórica: revela el tronco indoeuropeo común que subyace a ambas familias.</div>
+      <div class="law-ex">C → G &nbsp;|&nbsp; L → R &nbsp;|&nbsp; T → M
+CeLTa → GeRMánico
+CaLenTar → WäRMen (alemán)
+CaRTa → KaRTe (alemán)</div>
+    </div>
+    <table class="equiv-table" id="equivTable"></table>
+  </div>
+
+  <div class="cat-bridge">
+    <div class="cat-title">El catalán como lengua-puente angular</div>
+    <div class="cat-sub">Meulemans-Elias demostraron que el catalán conserva elementos evolutivos desaparecidos de otras lenguas románicas, convirtiéndolo en el nodo óptimo de entrada al sistema. Tú ya tienes este nodo.</div>
+    <div class="cat-chain">
+      <div class="cat-node anchor">🏛️ Catalán</div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-node">Castellano</div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-node">Francés</div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-node">Italiano</div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-node">Inglés*</div>
+    </div>
+    <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:10px">* El inglés es un cruce germánico-románico (40% léxico de origen latino/francés)</div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">Mapa de familias lingüísticas</div>
+    <div class="family-map">
+      <div class="fam-card fam-rom">
+        <div class="fam-title">Románicas (C·L·T)</div>
+        <div class="fam-langs">
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--mag)"></div>🏛️ Catalán (puente)</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--mag)"></div>🇪🇸 Castellano (núcleo)</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--mag)"></div>🇫🇷 Francés</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--mag)"></div>🇮🇹 Italiano</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--mag)"></div>🇵🇹 Portugués</div>
+        </div>
+      </div>
+      <div class="fam-card fam-ger">
+        <div class="fam-title">Germánicas (G·R·M)</div>
+        <div class="fam-langs">
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--teal)"></div>🇮🇸 Islandés (extremo)</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--teal)"></div>🇬🇧 Inglés (cruce)</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--teal)"></div>🇩🇪 Alemán</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--teal)"></div>🇳🇱 Holandés</div>
+          <div class="fam-lang"><div class="fam-dot" style="background:var(--teal)"></div>🇸🇪 Sueco*</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);font-style:italic;margin-bottom:8px">* Sueco nivel B — activas códigos G·R·M en tu vida cotidiana en Västerås</div>
+    <div style="background:#006AA7;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:22px">🇸🇪</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#FECC02">Tu ventaja: sueco nivel B</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.8);margin-top:2px">Tienes internalizados los códigos G·R·M sin saberlo. Cada vez que dices <em>natt, värme, broder, stjärna, jord</em> estás activando el hemisferio derecho con el código correcto.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANÁLISIS IA ══ -->
+<div id="sc-patron" class="pad" style="display:none">
+  <div class="card">
+    <div class="card-top" style="background:var(--endo)"></div>
+    <div class="stitle">Análisis endolingüístico con Claude</div>
+    <div style="font-size:12px;color:var(--sec);line-height:1.6;margin-bottom:12px;background:var(--endo-light);padding:10px 12px;border-radius:8px;border:0.5px solid var(--endo-mid)">
+      Introduce cualquier palabra en inglés, castellano, catalán o sueco. Claude identificará su código consonántico, sus homólogas en otras lenguas y la ley de Meulemans-Elias que la explica.
+    </div>
+    <div class="input-area">
+      <input class="word-input" id="wordInput" type="text" placeholder="ej: earth, terra, friend, estrella..." onkeydown="if(event.key==='Enter')analyzeWord()">
+      <button class="analyze-btn" id="analyzeBtn" onclick="analyzeWord()">Analizar</button>
+    </div>
+    <div id="analysisResult" class="analysis-result">
+      <span style="color:var(--muted);font-size:13px">Introduce una palabra para ver su código endolingüístico...</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">Palabras de ejemplo — prueba estas</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button onclick="analyzePreset('earth')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">earth</button>
+      <button onclick="analyzePreset('star')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">star</button>
+      <button onclick="analyzePreset('warm')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">warm</button>
+      <button onclick="analyzePreset('brother')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">brother</button>
+      <button onclick="analyzePreset('father')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">father</button>
+      <button onclick="analyzePreset('night')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">night</button>
+      <button onclick="analyzePreset('heart')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">heart</button>
+      <button onclick="analyzePreset('water')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">water</button>
+      <button onclick="analyzePreset('calm')" style="padding:6px 12px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--endo)'" onmouseout="this.style.borderColor='var(--bdr)'">calm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EJERCICIO RITMO ══ -->
+<div id="sc-ritmo" class="pad" style="display:none">
+  <div class="card">
+    <div class="card-top" style="background:var(--gold)"></div>
+    <div class="stitle">Ejercicio de ritmo consonántico</div>
+    <div id="rhythmExArea"></div>
+    <div class="rhythm-options" id="rhythmOpts"></div>
+    <div class="fb-box" id="rhythmFb"></div>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn btn-ghost" style="flex:1;padding:10px;border-radius:9px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--sec);border:0.5px solid var(--bdr)" onclick="playRhythmWord()">🔊 Escuchar</button>
+      <button class="btn btn-endo" style="flex:1;padding:10px;border-radius:9px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:var(--endo);color:#fff;display:none" id="rhythmNextBtn" onclick="nextRhythm()">→ Siguiente</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top" style="background:var(--endo)"></div>
+    <div class="stitle">Progreso de códigos</div>
+    <div id="codeProgress"></div>
+  </div>
+</div>
+
+<nav class="bnav">
+  <div class="ni active" id="ni-codigos" onclick="switchTab('codigos',null)">
+    <span class="ni-icon">🧬</span><span class="ni-lbl">Códigos</span>
+  </div>
+  <div class="ni" id="ni-equiv" onclick="switchTab('equiv',null)">
+    <span class="ni-icon">⚖️</span><span class="ni-lbl">Leyes</span>
+  </div>
+  <div class="ni" id="ni-patron" onclick="switchTab('patron',null)">
+    <span class="ni-icon">🤖</span><span class="ni-lbl">IA</span>
+  </div>
+  <div class="ni" id="ni-ritmo" onclick="switchTab('ritmo',null)">
+    <span class="ni-icon">🎵</span><span class="ni-lbl">Ritmo</span>
+  </div>
+</nav>
+</div>
+
+<script>
+// ── DATOS ENDOLINGÜÍSTICOS ──
+const CODES = [
+  {
+    type:'Código binario', display:'T·R', name:'Tierra / Suelo / Mundo material',
+    langs:[
+      {flag:'🏛️', name:'Catalán', word:'TeRRa', cons:'TR', highlight:[0,3], ipa:'/ˈtɛ.rə/', lang:'ca-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'TieRRa', cons:'TR', highlight:[0,4], ipa:'/ˈtje.ra/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'eaRTh', cons:'RT', highlight:[2,3], ipa:'/ɜːrθ/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'joRD', cons:'RD', highlight:[2,3], ipa:'/juːrd/', lang:'sv-SE', note:'joRD → mismo código RD que eRDe alemán'},
+      {flag:'🇩🇪', name:'Alemán', word:'eRDe', cons:'RD', highlight:[1,2], ipa:'/ˈɛrdə/', lang:'de-DE'}
+    ],
+    lawTitle:'⚖️ Primera ley: Inversión del binario',
+    lawBody:'Si se invierte la posición de las dos consonantes del código, el significado se mantiene. TeRRa usa TR en orden directo; eaRTh usa RT en orden inverso. El sueco joRD y el alemán eRDe usan RD — variante sonora de RT. El significado — tierra/suelo — es idéntico en las cinco lenguas.',
+    lawEx:'CAT: TeRRa (T-R)\nES:  TieRRa (T-R)\nEN:  eaRTh (R-T) ← inversión\nSV:  joRD (R-D) ← tu sueco cotidiano\nDE:  eRDe (R-D) ← D variante sonora de T'
+  },
+  {
+    type:'Código ternario', display:'S·T·R', name:'Estrella / Astro / Luz puntual',
+    langs:[
+      {flag:'🏛️', name:'Catalán', word:'eSTRella', cons:'STR', highlight:[1,2,3], ipa:'/əsˈtɾɛ.ʎə/', lang:'ca-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'eSTRella', cons:'STR', highlight:[1,2,3], ipa:'/esˈtɾe.ʎa/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'STaR', cons:'STR', highlight:[0,1,3], ipa:'/stɑːr/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'STjäRna', cons:'STR', highlight:[0,1,4], ipa:'/ˈstjæːɳa/', lang:'sv-SE', note:'STjäRna — STR con la j intercalada, propio del sueco'},
+      {flag:'🇩🇪', name:'Alemán', word:'STeRn', cons:'STR', highlight:[0,1,3], ipa:'/ʃtɛrn/', lang:'de-DE'}
+    ],
+    lawTitle:'🔺 Segunda ley: El ternario añade exterioridad',
+    lawBody:'La S añadida al binario TR crea el ternario STR que incorpora "lo que está fuera, en el espacio". El sueco stjärna es especialmente revelador: la j intercalada es una evolución fonética escandinava, pero el código STR permanece intacto. Cuando dices stjärna en Västerås, estás activando el mismo código que star o estrella.',
+    lawEx:'Binario TR → jord (lo interior, el suelo)\nTernario STR → stjärna (lo exterior, el cielo)\n\nCAT: eSTRella / ES: eSTRella\nEN: STaR / SV: STjäRna / DE: STeRn'
+  },
+  {
+    type:'Código binario', display:'F·R / B·R', name:'Fraternidad / Hermandad',
+    langs:[
+      {flag:'🏛️', name:'Latín', word:'FRater', cons:'FR', highlight:[0,1], ipa:'/ˈfra.ter/', lang:'es-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'heRMano', cons:'RM', highlight:[2,3], ipa:'/eɾˈma.no/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'bRotheR', cons:'BRT', highlight:[0,2,6], ipa:'/ˈbrʌ.ðər/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'bRoDeR', cons:'BRD', highlight:[0,1,3], ipa:'/ˈbruːdɛr/', lang:'sv-SE', note:'bRoDeR — el más parecido al latín frater de todas las germánicas'},
+      {flag:'🇩🇪', name:'Alemán', word:'bRuDeR', cons:'BRD', highlight:[0,1,3], ipa:'/ˈbʁuː.dɐ/', lang:'de-DE'}
+    ],
+    lawTitle:'🏛️ Equivalencia CLT→GRM + F→B germánico',
+    lawBody:'El sueco broder y el alemán Bruder son los más transparentes: conservan BRD, variante directa de FRD (frater). El inglés brother añade la th (sonido germánico). Nota clave: el castellano "hermano" es de origen germánico — los visigodos trajeron su palabra broder que evolucionó en heRMano. Por eso hermano y broder comparten el código RM/RD.',
+    lawEx:'Latín:  FRater (F-R)\nSV:     bRoDeR (B-R-D) ← el más transparente\nDE:     bRuDeR (B-R-D)\nEN:     bROtheR (B-R)\nES:     heRMano (R-M) ← origen germánico visigodo'
+  },
+  {
+    type:'Código binario', display:'V·R / W·R', name:'Calidez / Temperatura',
+    langs:[
+      {flag:'🏛️', name:'Catalán', word:'CaLoR', cons:'CLR', highlight:[0,1,4], ipa:'/kəˈlo/', lang:'ca-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'CaLoR', cons:'CLR', highlight:[0,1,4], ipa:'/kaˈloɾ/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'WaRm', cons:'WRM', highlight:[0,2,3], ipa:'/wɔːrm/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'VäRme', cons:'VRM', highlight:[0,1,3], ipa:'/ˈvæːrmɛ/', lang:'sv-SE', note:'VäRme — V en sueco equivale a W inglés, misma raíz germánica'},
+      {flag:'🇩🇪', name:'Alemán', word:'WäRme', cons:'WRM', highlight:[0,1,3], ipa:'/ˈvɛrmə/', lang:'de-DE'}
+    ],
+    lawTitle:'⚖️ Ley CLT→GRM: C→V/W, L→R en acción',
+    lawBody:'Esta es la ley más visible en tu contexto sueco. CaLor (románico, C-L) → VäRme (sueco, V-R-M). La C inicial se convierte en V/W germánico, la L se convierte en R. En sueco la V y la W son prácticamente el mismo fonema. Cuando dices "värme" en Västerås, estás usando el código germánico equivalente de "calor".',
+    lawEx:'CLT→GRM: C→V/W, L→R, final→M\nCAT/ES: CaLor (C-L)\nSV:     VäRme (V-R-M) ← tu sueco cotidiano\nDE:     WäRme (W-R-M)\nEN:     WaRm (W-R-M)'
+  },
+  {
+    type:'Código ternario', display:'N·K·T / N·T', name:'Noche / Oscuridad',
+    langs:[
+      {flag:'🏛️', name:'Catalán', word:'NiT', cons:'NT', highlight:[0,2], ipa:'/nit/', lang:'ca-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'NoChe', cons:'NC', highlight:[0,1], ipa:'/ˈno.tʃe/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'NiGhT', cons:'NGT', highlight:[0,2,4], ipa:'/naɪt/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'NaTT', cons:'NT', highlight:[0,1,2], ipa:'/natː/', lang:'sv-SE', note:'NaTT — el más directo: N-T sin la G vestigial del inglés'},
+      {flag:'🇩🇪', name:'Alemán', word:'NachT', cons:'NT', highlight:[0,3], ipa:'/naxt/', lang:'de-DE'}
+    ],
+    lawTitle:'🌙 Sueco: el código más transparente de la familia',
+    lawBody:'El sueco natt es el más directo de todos: N-T sin adornos. El inglés night conserva una G muda (vestigio evolutivo del código completo NGT). El catalán nit también es muy puro. Esta transparencia del sueco es sistemática: el sueco y el islandés conservan formas más próximas al escandinavo antiguo, que a su vez está más cerca del proto-germánico.',
+    lawEx:'CAT: NiT (N-T) ← muy puro\nES:  NoChe (N-C/K)\nEN:  NiGhT (N-G-T) ← G muda, código completo\nSV:  NaTT (N-T) ← el más transparente germánico\nDE:  NachT (N-T) ← ch es vestigio de G'
+  },
+  {
+    type:'Código binario', display:'L·V / L·F', name:'Amor / Vida / Afecto',
+    langs:[
+      {flag:'🏛️', name:'Latín', word:'amoR', cons:'MR', highlight:[2,3], ipa:'/ˈa.mor/', lang:'es-ES'},
+      {flag:'🇪🇸', name:'Castellano', word:'amoR / vida', cons:'MR/VD', highlight:[2,3], ipa:'/ˈa.moɾ/', lang:'es-ES'},
+      {flag:'🇬🇧', name:'Inglés', word:'LoVe', cons:'LV', highlight:[0,2], ipa:'/lʌv/', lang:'en-US'},
+      {flag:'🇸🇪', name:'Sueco', word:'käRLeK / äLsKa', cons:'RLK/LSK', highlight:[1,2,3], ipa:'/ˈɕæːrlɛk/', lang:'sv-SE', note:'käRLeK (amor) y äLsKa (amar) — código L-K germánico'},
+      {flag:'🇩🇪', name:'Alemán', word:'LieBe', cons:'LB', highlight:[0,2], ipa:'/ˈliːbə/', lang:'de-DE'}
+    ],
+    lawTitle:'❤️ Código LV/LB: amor en germánico',
+    lawBody:'El inglés love y el alemán Liebe usan LV/LB. El sueco kärlek (amor) y älska (amar/querer) usan L-K — variante del mismo patrón. Las románicas usan MR (amor, de amare). Son dos códigos distintos para el mismo campo semántico: el germánico pone el énfasis en L (el lazo), el románico en M-R (el movimiento hacia). Älska es la palabra que más usarás en contexto afectivo en Suecia.',
+    lawEx:'Románico (M-R): amor, amar\nGermánico (L-V/L-K/L-B):\nEN: LoVe (L-V)\nSV: äLsKa (L-K) / käRLeK (R-L-K)\nDE: LieBe (L-B)'
+  }
+]
+
+const EQUIV_DATA = [
+  {rom:'C', ger:'G/V/W', 
+   romEx:'<span class=\"equiv-hl-rom\">C</span>e<span class=\"equiv-hl-rom\">L</span><span class=\"equiv-hl-rom\">T</span>a / <span class=\"equiv-hl-rom\">C</span>aLor',
+   gerEx:'<span class=\"equiv-hl-ger\">G</span>e<span class=\"equiv-hl-ger\">R</span><span class=\"equiv-hl-ger\">M</span>ánico / <span class=\"equiv-hl-ger\">V</span>äRme (SV)',
+   extra:'<span class=\"equiv-hl-rom\">C</span>asa (románico) → <span class=\"equiv-hl-ger\">H</span>us (SV) / <span class=\"equiv-hl-ger\">H</span>aus (DE)'},
+  {rom:'L', ger:'R', 
+   romEx:'Ca<span class=\"equiv-hl-rom\">L</span>or · So<span class=\"equiv-hl-rom\">L</span>',
+   gerEx:'Vä<span class=\"equiv-hl-ger\">R</span>me (SV) · So<span class=\"equiv-hl-ger\">R</span>ne (DE)',
+   extra:'Cata<span class=\"equiv-hl-rom\">L</span>á (CAT) → Kata<span class=\"equiv-hl-ger\">L</span>anskt (SV) · f<span class=\"equiv-hl-rom\">L</span>uir → st<span class=\"equiv-hl-ger\">R</span>öm (SV)'},
+  {rom:'T', ger:'D/TT', 
+   romEx:'Fra<span class=\"equiv-hl-rom\">T</span>er · Noc<span class=\"equiv-hl-rom\">T</span>e',
+   gerEx:'Bro<span class=\"equiv-hl-ger\">D</span>er (SV) · Na<span class=\"equiv-hl-ger\">TT</span> (SV)',
+   extra:'Fra<span class=\"equiv-hl-rom\">T</span>er → bro<span class=\"equiv-hl-ger\">D</span>er (SV) — D es T sonora'},
+]];
+
+const EQUIV_DATA = [
+  {rom:'C', ger:'G', romEx:'<span class="equiv-hl-rom">C</span>e<span class="equiv-hl-rom">L</span><span class="equiv-hl-rom">T</span>a', gerEx:'<span class="equiv-hl-ger">G</span>e<span class="equiv-hl-ger">R</span><span class="equiv-hl-ger">M</span>ánico', extra:'Ca<span class="equiv-hl-rom">L</span>or → Wä<span class="equiv-hl-ger">R</span>me · <span class="equiv-hl-rom">C</span>asa → <span class="equiv-hl-ger">H</span>aus'},
+  {rom:'L', ger:'R', romEx:'Ca<span class="equiv-hl-rom">L</span>or · So<span class="equiv-hl-rom">L</span>', gerEx:'Wä<span class="equiv-hl-ger">R</span>me · So<span class="equiv-hl-ger">R</span>ne (DE)', extra:'P<span class="equiv-hl-rom">L</span>eno → fu<span class="equiv-hl-ger">R</span>t (archaic) · f<span class="equiv-hl-rom">L</span>ow → st<span class="equiv-hl-ger">R</span>eam'},
+  {rom:'T', ger:'M/D', romEx:'Fra<span class="equiv-hl-rom">T</span>er · Noc<span class="equiv-hl-rom">T</span>e', gerEx:'Bru<span class="equiv-hl-ger">D</span>er · Nach<span class="equiv-hl-ger">T</span>', extra:'Fra<span class="equiv-hl-rom">T</span>er → Bro<span class="equiv-hl-ger">th</span>er · Wär<span class="equiv-hl-ger">M</span>e (M final)'},
+];
+
+const RHYTHM_EXS = [
+  {word:'STAR', code:'STR', lang:'Inglés', question:'¿Cuál(es) comparte(n) el código STR con "star"?',
+    opts:[
+      {word:'stjärna', lang:'Sueco 🇸🇪', correct:true, note:'STjäRna — STR con j intercalada escandinava. ¡Tu sueco!'},
+      {word:'sol', lang:'Sueco 🇸🇪', correct:false, note:'sol — SL, sin código STR'},
+      {word:'måne', lang:'Sueco 🇸🇪', correct:false, note:'måne (luna) — MN, diferente'},
+      {word:'estrella', lang:'Castellano 🇪🇸', correct:true, note:'eSTRella — STR idéntico al inglés'}
+    ]
+  },
+  {word:'EARTH', code:'RT', lang:'Inglés', question:'¿Cuál comparte el código RT/TR con "earth"?',
+    opts:[
+      {word:'terra', lang:'Latín 🏛️', correct:true, note:'TeRRa — código TR (inverso de RT)'},
+      {word:'mare', lang:'Latín 🏛️', correct:false, note:'MR — diferente código'},
+      {word:'aqua', lang:'Latín 🏛️', correct:false, note:'QA — diferente código'},
+      {word:'pater', lang:'Latín 🏛️', correct:false, note:'PTR — código diferente'}
+    ]
+  },
+  {word:'WARM', code:'VRM', lang:'Inglés → Sueco', question:'"Warm" (EN) = "värme" (SV). ¿Qué ley explica esta relación?',
+    opts:[
+      {word:'C→V/W, L→R', lang:'Ley CLT→GRM', correct:true, note:'CaLor→VäRme: C→V, L→R. La misma ley que CeLTa→GeRMánico'},
+      {word:'inversión binario', lang:'1ª Ley', correct:false, note:'La inversión es para el orden de consonantes, no para su transformación'},
+      {word:'ternario exterior', lang:'2ª Ley', correct:false, note:'El ternario añade S para "exterioridad", no aplica aquí'},
+      {word:'coincidencia', lang:'Sin relación', correct:false, note:'No — es sistemático: calor/caliente/cálido vs warm/wärme/värme en todas las germánicas'}
+    ]
+  },
+  {word:'NIGHT', code:'NGT→NT', lang:'Inglés', question:'"Night" tiene G muda. ¿Cuál germánica muestra el código NT más puro?',
+    opts:[
+      {word:'natt', lang:'Sueco 🇸🇪', correct:true, note:'NaTT — N-T sin G vestigial. Sueco más transparente que inglés'},
+      {word:'nacht', lang:'Alemán 🇩🇪', correct:true, note:'NachT — N-T, la ch es vestigio de la G (correcto también)'},
+      {word:'noche', lang:'Castellano 🇪🇸', correct:false, note:'No germánico — románico, código diferente (N-CH)'},
+      {word:'kvällen', lang:'Sueco 🇸🇪', correct:false, note:'kvällen = tarde/noche, pero código KVL — diferente'}
+    ]
+  },
+  {word:'BRODER', code:'BRD', lang:'Sueco', question:'"Broder" (SV) es la palabra más cercana a "frater". ¿Cuál es su homóloga española?',
+    opts:[
+      {word:'hermano', lang:'Castellano 🇪🇸', correct:true, note:'heRMano: origen visigodo germánico — BRD→HRM por evolución fonética'},
+      {word:'fraterno', lang:'Castellano 🇪🇸', correct:true, note:'FRaTerno: del latín frater — mismo código FR, origen románico'},
+      {word:'primo', lang:'Castellano 🇪🇸', correct:false, note:'De "primus" (primero) — diferente familia semántica'},
+      {word:'amigo', lang:'Castellano 🇪🇸', correct:false, note:'De "amicus" — código MK, diferente'}
+    ]
+  },
+  {word:'ÄLSKA', code:'LSK', lang:'Sueco', question:'"Älska" (amar en sueco) usa L-SK. ¿Cuál germánica comparte el código L-V/L-B?',
+    opts:[
+      {word:'love', lang:'Inglés 🇬🇧', correct:true, note:'LoVe — L-V: variante directa de L-SK germánico'},
+      {word:'liebe', lang:'Alemán 🇩🇪', correct:true, note:'LieBe — L-B: misma familia L+consonante labial'},
+      {word:'amor', lang:'Castellano 🇪🇸', correct:false, note:'Amor usa M-R — código románico diferente'},
+      {word:'passion', lang:'Inglés 🇬🇧', correct:false, note:'De "passio" latín — P-S, código diferente'}
+    ]
+  }
+];
+
+// ── STATE ──
+let currentCode = 0, rhythmIdx = 0, rhythmAnswered = false;
+let codeProgress = {};
+
+// ── NAV ──
+function switchTab(id, el) {
+  ['codigos','equiv','patron','ritmo'].forEach(s => {
+    document.getElementById('sc-'+s).style.display = s===id ? 'block' : 'none';
+    const ni = document.getElementById('ni-'+s);
+    if(ni) ni.classList.toggle('active', s===id);
+  });
+  if(el) {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    el.classList.add('on');
+  } else {
+    document.querySelectorAll('.tab').forEach((t,i) => {
+      const ids = ['codigos','equiv','patron','ritmo'];
+      t.classList.toggle('on', ids[i]===id);
+    });
+  }
+  if(id==='ritmo') renderRhythmEx();
+  if(id==='equiv') renderEquiv();
+}
+
+// ── CODES ──
+function renderCode() {
+  const c = CODES[currentCode];
+  document.getElementById('codeType').textContent = c.type;
+  document.getElementById('codeDisplay').textContent = c.display;
+  document.getElementById('codeName').textContent = c.name;
+  document.getElementById('lawTitle').textContent = c.lawTitle;
+  document.getElementById('lawBody').textContent = c.lawBody;
+  document.getElementById('lawEx').textContent = c.lawEx;
+
+  const grid = document.getElementById('langGrid');
+  if(c.langs.length >= 5) grid.className = 'lang-grid five';
+  else grid.className = 'lang-grid';
+  grid.innerHTML = c.langs.map(l => {
+    const letters = l.word.split('');
+    const highlighted = letters.map((ch,i) =>
+      l.highlight.includes(i)
+        ? `<span class="cons-span" style="color:var(--endo)">${ch}</span>`
+        : ch
+    ).join('');
+    const isSV = l.name === 'Sueco';
+    const border = isSV ? 'border:1.5px solid #006AA7;' : '';
+    const svBadge = isSV ? '<div style="font-size:9px;background:#006AA7;color:#FECC02;padding:2px 6px;border-radius:20px;display:inline-block;margin-bottom:4px;font-weight:700">TU SUECO B</div>' : '';
+    const noteHtml = l.note ? `<div style="font-size:9px;color:var(--teal);margin-top:3px;line-height:1.4;font-style:italic">${l.note}</div>` : '';
+    return `<div class="lang-card" style="${border}">
+      ${svBadge}
+      <span class="lang-flag">${l.flag}</span>
+      <div class="lang-name">${l.name}</div>
+      <div class="lang-word">${highlighted}
+        <button class="lang-play" onclick="speak('${l.word.toLowerCase()}','${l.lang||'es-ES'}')">🔊</button>
+      </div>
+      <div class="lang-cons" style="font-size:10px;color:var(--muted)">código: <span style="color:var(--endo);font-weight:700">${l.cons}</span></div>
+      <div class="lang-ipa">${l.ipa}</div>
+      ${noteHtml}
+    </div>`;
+  }).join('');
+
+  const dots = document.getElementById('codeDots');
+  dots.innerHTML = CODES.map((_,i)=>`<div class="cdot ${i===currentCode?'on':''}"></div>`).join('');
+}
+
+function nextCode() { currentCode=(currentCode+1)%CODES.length; renderCode(); }
+function prevCode() { currentCode=(currentCode-1+CODES.length)%CODES.length; renderCode(); }
+
+// ── EQUIV ──
+function renderEquiv() {
+  const t = document.getElementById('equivTable');
+  t.innerHTML = `<tr><th>Románica</th><th></th><th>Germánica</th><th>Ejemplos</th></tr>` +
+    EQUIV_DATA.map(e=>`<tr>
+      <td><span class="rom-letter">${e.rom}</span></td>
+      <td style="color:var(--muted);font-size:18px;padding:0 4px">→</td>
+      <td><span class="ger-letter">${e.ger}</span></td>
+      <td><div class="equiv-words">${e.romEx} → ${e.gerEx}<br><span style="font-size:10px;color:var(--muted)">${e.extra}</span></div></td>
+    </tr>`).join('');
+}
+
+// ── IA ANALYSIS ──
+const SYSTEM_ENDO = `Eres un experto en Endolingüística del método Meulemans-Elias. 
+Cuando el usuario introduce una palabra en inglés, castellano, catalán, sueco o latín:
+1. Identifica las consonantes principales y el CÓDIGO CONSONÁNTICO (binario o ternario) según la Endolingüística.
+2. Muestra las palabras homólogas en al menos 4 lenguas (catalán, castellano, inglés, alemán/sueco), destacando el código compartido.
+3. Indica si aplica la ley de inversión del binario, la ley CLT→GRM u otra ley de Meulemans-Elias.
+4. Añade una nota neurológica breve: cómo este código activa el Punto de Meulemans (hemisferio derecho, razonamiento holístico).
+5. Si la palabra tiene relación con los contextos de Samuel (medicina de precisión, neuropsicología, TDAH, HoloMedicina), menciónalo brevemente.
+Responde siempre en español. Formato: usa secciones claras. Máximo 200 palabras.`;
+
+async function analyzeWord() {
+  const input = document.getElementById('wordInput');
+  const word = input.value.trim();
+  if(!word) return;
+  const btn = document.getElementById('analyzeBtn');
+  const result = document.getElementById('analysisResult');
+  btn.disabled = true;
+  result.innerHTML = `<div class="ar-loading"><div class="ar-dot"></div><div class="ar-dot"></div><div class="ar-dot"></div></div>`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system: SYSTEM_ENDO,
+        messages:[{role:'user', content:`Analiza endolingüísticamente la palabra: "${word}"`}]
+      })
+    });
+    const data = await res.json();
+    let text = data.content?.[0]?.text || 'Sin respuesta.';
+    text = text.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    text = text.replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>');
+    result.innerHTML = `<div style="font-size:13px;line-height:1.7;color:var(--txt)"><p>${text}</p></div>`;
+  } catch(e) {
+    result.innerHTML = `<span style="color:var(--mag);font-size:13px">Error de conexión. Verifica tu red.</span>`;
+  }
+  btn.disabled = false;
+  input.value = '';
+}
+
+function analyzePreset(word) {
+  document.getElementById('wordInput').value = word;
+  analyzeWord();
+}
+
+// ── RHYTHM EXERCISE ──
+function renderRhythmEx() {
+  rhythmAnswered = false;
+  const ex = RHYTHM_EXS[rhythmIdx % RHYTHM_EXS.length];
+
+  const letters = ex.word.split('');
+  const consIdx = [];
+  'BCDFGHJKLMNPQRSTVWXYZ'.split('').forEach(c => {
+    letters.forEach((l,i) => { if(l===c) consIdx.push(i); });
+  });
+
+  const rcons = letters.map((l,i) => {
+    const isCons = !'AEIOU'.includes(l) && l.trim();
+    return `<div class="rcons ${isCons?'endo':'neutral'}">${l}</div>`;
+  }).join('');
+
+  document.getElementById('rhythmExArea').innerHTML = `
+    <div class="rhythm-display">
+      <div style="font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Ejercicio ${(rhythmIdx%RHYTHM_EXS.length)+1} de ${RHYTHM_EXS.length} · Código ${ex.code}</div>
+      <div class="rhythm-word">${ex.word}</div>
+      <div class="rhythm-cons">${rcons}</div>
+      <div class="rhythm-ipa">${ex.lang} · consonantes en púrpura = código ${ex.code}</div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:10px">${ex.question}</div>`;
+
+  document.getElementById('rhythmOpts').innerHTML = ex.opts.map((o,i)=>
+    `<button class="ropt" id="ropt${i}" onclick="pickRhythm(${i})">
+      <div class="ropt-word">${o.word}</div>
+      <div class="ropt-lang">${o.lang}</div>
+    </button>`
+  ).join('');
+
+  document.getElementById('rhythmFb').className = 'fb-box';
+  document.getElementById('rhythmFb').innerHTML = '';
+  document.getElementById('rhythmNextBtn').style.display = 'none';
+}
+
+function pickRhythm(idx) {
+  if(rhythmAnswered) return;
+  rhythmAnswered = true;
+  const ex = RHYTHM_EXS[rhythmIdx % RHYTHM_EXS.length];
+  const opt = ex.opts[idx];
+  document.querySelectorAll('.ropt').forEach((b,i) => {
+    b.disabled = true;
+    if(i===idx) b.classList.add(opt.correct?'correct':'wrong');
+    else if(ex.opts[i].correct) b.classList.add('correct');
+    const fb = document.createElement('div');
+    fb.className = 'ropt-fb ' + (i===idx?(opt.correct?'ok':'ko'):'');
+    if(i===idx||ex.opts[i].correct) fb.textContent = ex.opts[i].note;
+    b.appendChild(fb);
+  });
+
+  const fb = document.getElementById('rhythmFb');
+  if(opt.correct) {
+    fb.className = 'fb-box fb-ok show';
+    fb.innerHTML = `<div class="fb-title">✅ ¡Código identificado! Punto de Meulemans activado.</div><div class="fb-body">${opt.note}. El ritmo consonántico es procesado holísticamente por el hemisferio derecho.</div>`;
+  } else {
+    fb.className = 'fb-box fb-ko show';
+    fb.innerHTML = `<div class="fb-title">🔄 No coincide el código</div><div class="fb-body">${opt.note}. La respuesta correcta compartía el código ${ex.code}.</div>`;
+  }
+
+  if(!codeProgress[ex.code]) codeProgress[ex.code] = {tries:0, hits:0};
+  codeProgress[ex.code].tries++;
+  if(opt.correct) codeProgress[ex.code].hits++;
+  renderCodeProgress();
+  document.getElementById('rhythmNextBtn').style.display = 'flex';
+}
+
+function nextRhythm() { rhythmIdx++; renderRhythmEx(); }
+
+function playRhythmWord() {
+  const ex = RHYTHM_EXS[rhythmIdx % RHYTHM_EXS.length];
+  speak(ex.word, 'en-US');
+}
+
+function renderCodeProgress() {
+  const el = document.getElementById('codeProgress');
+  const entries = Object.entries(codeProgress);
+  if(!entries.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px">Completa ejercicios para ver tu progreso</div>';
+    return;
+  }
+  el.innerHTML = entries.map(([code,data]) => {
+    const pct = Math.round((data.hits/data.tries)*100);
+    const col = pct>=80?'var(--green)':pct>=50?'var(--gold)':'var(--mag)';
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="font-weight:700;color:var(--navy);font-family:monospace">${code}</span>
+        <span style="color:${col};font-weight:600">${pct}% (${data.hits}/${data.tries})</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function speak(text, lang='en-US') {
+  if(window.speechSynthesis) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.toLowerCase());
+    u.lang=lang; u.rate=0.7; u.pitch=1;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ── INIT ──
+renderCode();
+renderEquiv();
+renderRhythmEx();
+renderCodeProgress();
+</script>
+</body>
+</html>
