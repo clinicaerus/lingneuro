@@ -18,8 +18,6 @@
 }
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
-
-/* ── NAVBAR ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);padding:0 5vw}
 .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -32,8 +30,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .nav-links a:hover{color:var(--navy)}
 .nav-cta{background:var(--navy);color:white;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s}
 .nav-cta:hover{background:#1a2d5a}
-
-/* ── HERO ── */
 .hero{min-height:100vh;display:flex;align-items:center;padding:100px 5vw 80px;background:var(--white)}
 .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(123,79,158,0.08);border:1px solid rgba(123,79,158,0.2);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--endo);text-transform:uppercase;letter-spacing:.7px;margin-bottom:20px}
@@ -52,8 +48,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .trust-av:first-child{margin-left:0}
 .trust-text{font-size:13px;color:var(--muted)}
 .trust-text strong{color:var(--navy)}
-
-/* HERO VISUAL — código animado */
 .hero-visual{position:relative}
 .code-demo{background:var(--navy);border-radius:20px;padding:32px;position:relative;overflow:hidden}
 .code-demo::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(228,36,101,0.08)}
@@ -73,14 +67,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .lang-code-sm{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-family:monospace}
 .lang-code-sm.active-code{background:rgba(228,36,101,.3);color:#ff8fab}
 .demo-note{margin-top:16px;font-size:11px;color:rgba(255,255,255,.35);text-align:center;line-height:1.5}
-
-/* ── LOGOS / TRUST ── */
 .trust-bar{padding:28px 5vw;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--white)}
 .trust-bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:40px;justify-content:center;flex-wrap:wrap}
 .trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
 .trust-item-icon{font-size:18px}
-
-/* ── DIFERENCIADORES ── */
 .diff-section{padding:100px 5vw;background:var(--bg)}
 .section-inner{max-width:1100px;margin:0 auto}
 .section-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mag);margin-bottom:12px}
@@ -93,8 +83,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .diff-card h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.3}
 .diff-card p{font-size:14px;color:var(--sec);line-height:1.65}
 .diff-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:20px;margin-top:12px}
-
-/* ── MÓDULOS ── */
 .modules-section{padding:100px 5vw;background:var(--white)}
 .modules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
 .mod-card{border-radius:16px;padding:28px;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden;border:1px solid transparent}
@@ -110,8 +98,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .mod-tag{font-size:10px;font-weight:600;padding:4px 9px;border-radius:20px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
 .mod-card-arrow{position:absolute;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.6)}
 .mod-neuro{grid-column:1/-1}
-
-/* ── MÉTODO ── */
 .method-section{padding:100px 5vw;background:var(--navy);position:relative;overflow:hidden}
 .method-section::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(228,36,101,.06)}
 .method-section::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(123,79,158,.08)}
@@ -134,8 +120,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .ba-title{font-size:13px;font-weight:700;color:white;margin-bottom:2px}
 .ba-sub{font-size:11px;color:rgba(255,255,255,.4);line-height:1.4}
 .brain-note{margin-top:20px;font-size:12px;color:rgba(255,255,255,.35);line-height:1.6;padding:12px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06)}
-
-/* ── PARA QUIÉN ── */
 .who-section{padding:100px 5vw;background:var(--bg)}
 .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .who-card{background:var(--white);border-radius:16px;padding:28px;border:1px solid var(--bdr)}
@@ -145,16 +129,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,249,
 .who-highlight{background:var(--navy);border-color:transparent}
 .who-highlight h3{color:white}
 .who-highlight p{color:rgba(255,255,255,.6)}
-
-/* ── CTA ── */
 .cta-section{padding:100px 5vw;background:var(--white)}
 .cta-inner{max-width:680px;margin:0 auto;text-align:center}
 .cta-inner .section-title{margin-bottom:14px}
 .cta-inner .section-sub{margin:0 auto 36px;text-align:center}
 .cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .cta-note{font-size:13px;color:var(--muted);margin-top:16px}
-
-/* ── FOOTER ── */
 footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
 .footer-inner{max-width:1100px;margin:0 auto}
 .footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:32px}
@@ -168,8 +148,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
 .footer-links a:hover{color:white}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:12px}
 .footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none}
-
-/* ── DEMO MODAL ── */
 .demo-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .demo-overlay.open{display:flex}
 .demo-box{background:white;border-radius:20px;padding:32px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
@@ -183,8 +161,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
 .dml-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:1px}
 .dml-sub{font-size:12px;color:var(--sec)}
 .dml-arrow{margin-left:auto;color:var(--muted);font-size:16px}
-
-/* ── ANIMATIONS ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .hero-visual{animation:float 5s ease-in-out infinite}
@@ -193,8 +169,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
 .fade-in.d2{animation-delay:.2s}
 .fade-in.d3{animation-delay:.3s}
 .fade-in.d4{animation-delay:.4s}
-
-/* ── RESPONSIVE ── */
 @media(max-width:768px){
   .hero-inner,.method-grid{grid-template-columns:1fr;gap:48px}
   .diff-grid,.who-grid{grid-template-columns:1fr}
@@ -208,7 +182,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-logo">
@@ -226,7 +199,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div>
@@ -260,36 +232,11 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
           <div style="flex:1;text-align:right;font-size:11px;color:rgba(255,255,255,.3);line-height:1.4">Hemisferio<br>derecho ↗</div>
         </div>
         <div class="lang-strip" id="langStrip">
-          <div class="lang-row" data-code="TR">
-            <span class="lang-flag-sm">🏛️</span>
-            <span class="lang-name-sm">Catalán</span>
-            <span class="lang-word-sm">Te<span style="color:#E42465">RR</span>a</span>
-            <span class="lang-code-sm active-code">T·R</span>
-          </div>
-          <div class="lang-row" data-code="TR">
-            <span class="lang-flag-sm">🇪🇸</span>
-            <span class="lang-name-sm">Castellano</span>
-            <span class="lang-word-sm">Tie<span style="color:#E42465">RR</span>a</span>
-            <span class="lang-code-sm active-code">T·R</span>
-          </div>
-          <div class="lang-row" data-code="RT">
-            <span class="lang-flag-sm">🇬🇧</span>
-            <span class="lang-name-sm">Inglés</span>
-            <span class="lang-word-sm">ea<span style="color:#E42465">RT</span>h</span>
-            <span class="lang-code-sm active-code">R·T ↔</span>
-          </div>
-          <div class="lang-row" data-code="RD" id="svRow">
-            <span class="lang-flag-sm">🇸🇪</span>
-            <span class="lang-name-sm" style="color:#FECC02;font-weight:700">Sueco B</span>
-            <span class="lang-word-sm">jo<span style="color:#FECC02">RD</span></span>
-            <span class="lang-code-sm" style="background:rgba(0,106,167,.3);color:#7ec8e3">R·D</span>
-          </div>
-          <div class="lang-row" data-code="RD">
-            <span class="lang-flag-sm">🇩🇪</span>
-            <span class="lang-name-sm">Alemán</span>
-            <span class="lang-word-sm">e<span style="color:#E42465">RD</span>e</span>
-            <span class="lang-code-sm active-code">R·D</span>
-          </div>
+          <div class="lang-row"><span class="lang-flag-sm">🏛️</span><span class="lang-name-sm">Catalán</span><span class="lang-word-sm">Te<span style="color:#E42465">RR</span>a</span><span class="lang-code-sm active-code">T·R</span></div>
+          <div class="lang-row"><span class="lang-flag-sm">🇪🇸</span><span class="lang-name-sm">Castellano</span><span class="lang-word-sm">Tie<span style="color:#E42465">RR</span>a</span><span class="lang-code-sm active-code">T·R</span></div>
+          <div class="lang-row"><span class="lang-flag-sm">🇬🇧</span><span class="lang-name-sm">Inglés</span><span class="lang-word-sm">ea<span style="color:#E42465">RT</span>h</span><span class="lang-code-sm active-code">R·T ↔</span></div>
+          <div class="lang-row highlight"><span class="lang-flag-sm">🇸🇪</span><span class="lang-name-sm" style="color:#FECC02;font-weight:700">Sueco B</span><span class="lang-word-sm">jo<span style="color:#FECC02">RD</span></span><span class="lang-code-sm" style="background:rgba(0,106,167,.3);color:#7ec8e3">R·D</span></div>
+          <div class="lang-row"><span class="lang-flag-sm">🇩🇪</span><span class="lang-name-sm">Alemán</span><span class="lang-word-sm">e<span style="color:#E42465">RD</span>e</span><span class="lang-code-sm active-code">R·D</span></div>
         </div>
         <div class="demo-note">El mismo significado · 5 lenguas · 1 código consonántico<br>Punto de Meulemans activado — hemisferio derecho</div>
       </div>
@@ -297,7 +244,6 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
   </div>
 </section>
 
-<!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-bar-inner">
     <div class="trust-item"><span class="trust-item-icon">🧠</span> Método Meulemans-Elias</div>
@@ -309,120 +255,36 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
   </div>
 </div>
 
-<!-- DIFERENCIADORES -->
 <section class="diff-section" id="metodo">
   <div class="section-inner">
     <div class="section-eyebrow">Por qué LingNeuro</div>
     <div class="section-title">Diseñado para cerebros<br>que aprenden diferente</div>
     <div class="section-sub">La mayoría de plataformas de idiomas están construidas para el hemisferio izquierdo — memorización secuencial, repetición mecánica. LingNeuro activa el canal que realmente funciona para tu perfil.</div>
     <div class="diff-grid">
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(228,36,101,.08)">🎯</div>
-        <h3>TDAH — Sprints de 25 min</h3>
-        <p>Sesiones estructuradas con una sola misión diaria. Sin dispersión cognitiva, sin menús interminables. El sistema TRIDENTE integrado: foco máximo en el tiempo óptimo.</p>
-        <span class="diff-tag" style="background:rgba(228,36,101,.08);color:var(--mag)">TDAH</span>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(58,125,140,.08)">🔤</div>
-        <h3>Dislexia — Sílabas en color</h3>
-        <p>Cada sílaba en un color distinto. Fonética IPA siempre visible. El método TPR activa la imagen antes que el texto. Los patrones consonánticos bypasan el canal fonológico que genera errores.</p>
-        <span class="diff-tag" style="background:rgba(58,125,140,.08);color:var(--teal)">Dislexia</span>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(201,168,76,.1)">✨</div>
-        <h3>Altas capacidades — Profundidad real</h3>
-        <p>No listas de vocabulario aislado. Contexto semántico, etimología, patrones entre familias lingüísticas, Endolingüística. Tu cerebro necesita el sistema, no el ítem.</p>
-        <span class="diff-tag" style="background:rgba(201,168,76,.1);color:#7a5c00">Altas cap.</span>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(123,79,158,.08)">🧬</div>
-        <h3>Endolingüística Meulemans-Elias</h3>
-        <p>Los códigos consonánticos binarios y ternarios revelan el lenguaje interior inconsciente. Aprende inglés y sueco simultáneamente porque comparten el mismo sistema G·R·M.</p>
-        <span class="diff-tag" style="background:rgba(123,79,158,.08);color:var(--endo)">Único</span>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(15,27,60,.06)">🤖</div>
-        <h3>IA real con Claude</h3>
-        <p>Análisis endolingüístico de cualquier palabra en tiempo real. Generación de frases, corrección, traducción natural. No es un chatbot genérico — es un tutor que conoce tu método.</p>
-        <span class="diff-tag" style="background:rgba(15,27,60,.06);color:var(--navy)">IA Claude</span>
-      </div>
-      <div class="diff-card">
-        <div class="diff-icon" style="background:rgba(0,106,167,.08)">🇸🇪</div>
-        <h3>Inglés + Sueco integrado</h3>
-        <p>Si ya tienes sueco B, tienes los códigos G·R·M activos sin saberlo. LingNeuro los hace conscientes. Refuerzas ambas lenguas con el mismo sistema consonántico.</p>
-        <span class="diff-tag" style="background:rgba(0,106,167,.08);color:var(--sv)">Sueco B→C1</span>
-      </div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(228,36,101,.08)">🎯</div><h3>TDAH — Sprints de 25 min</h3><p>Sesiones estructuradas con una sola misión diaria. Sin dispersión cognitiva, sin menús interminables. El sistema TRIDENTE integrado: foco máximo en el tiempo óptimo.</p><span class="diff-tag" style="background:rgba(228,36,101,.08);color:var(--mag)">TDAH</span></div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(58,125,140,.08)">🔤</div><h3>Dislexia — Sílabas en color</h3><p>Cada sílaba en un color distinto. Fonética IPA siempre visible. El método TPR activa la imagen antes que el texto. Los patrones consonánticos bypasan el canal fonológico que genera errores.</p><span class="diff-tag" style="background:rgba(58,125,140,.08);color:var(--teal)">Dislexia</span></div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(201,168,76,.1)">✨</div><h3>Altas capacidades — Profundidad real</h3><p>No listas de vocabulario aislado. Contexto semántico, etimología, patrones entre familias lingüísticas, Endolingüística. Tu cerebro necesita el sistema, no el ítem.</p><span class="diff-tag" style="background:rgba(201,168,76,.1);color:#7a5c00">Altas cap.</span></div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(123,79,158,.08)">🧬</div><h3>Endolingüística Meulemans-Elias</h3><p>Los códigos consonánticos binarios y ternarios revelan el lenguaje interior inconsciente. Aprende inglés y sueco simultáneamente porque comparten el mismo sistema G·R·M.</p><span class="diff-tag" style="background:rgba(123,79,158,.08);color:var(--endo)">Único</span></div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(15,27,60,.06)">🤖</div><h3>IA real con Claude</h3><p>Análisis endolingüístico de cualquier palabra en tiempo real. Generación de frases, corrección, traducción natural. No es un chatbot genérico — es un tutor que conoce tu método.</p><span class="diff-tag" style="background:rgba(15,27,60,.06);color:var(--navy)">IA Claude</span></div>
+      <div class="diff-card"><div class="diff-icon" style="background:rgba(0,106,167,.08)">🇸🇪</div><h3>Inglés + Sueco integrado</h3><p>Si ya tienes sueco B, tienes los códigos G·R·M activos sin saberlo. LingNeuro los hace conscientes. Refuerzas ambas lenguas con el mismo sistema consonántico.</p><span class="diff-tag" style="background:rgba(0,106,167,.08);color:var(--sv)">Sueco B→C1</span></div>
     </div>
   </div>
 </section>
 
-<!-- MÓDULOS -->
 <section class="modules-section" id="modulos">
   <div class="section-inner">
     <div class="section-eyebrow">Qué incluye</div>
     <div class="section-title">Cinco módulos,<br>un sistema integrado</div>
     <div class="modules-grid">
-      <div class="mod-card navy-bg" onclick="openDemo()">
-        <div class="mod-card-arrow">→</div>
-        <span class="mod-card-icon">🌍</span>
-        <h3>NeuroLenguaje</h3>
-        <p>Conversaciones situacionales reales: cafetería, consulta médica, trabajo remoto, vida social, neurodiversidad. Eliges tu respuesta entre opciones con feedback de por qué funciona.</p>
-        <div class="mod-card-tags">
-          <span class="mod-tag">5 escenarios</span>
-          <span class="mod-tag">Audio nativo</span>
-          <span class="mod-tag">Feedback inmediato</span>
-        </div>
-      </div>
-      <div class="mod-card endo-bg" onclick="openDemo()">
-        <div class="mod-card-arrow">→</div>
-        <span class="mod-card-icon">🧬</span>
-        <h3>Endolingüística</h3>
-        <p>Códigos consonánticos T·R, S·T·R, N·K·T en 5 lenguas simultáneas. Las leyes de Meulemans-Elias aplicadas al inglés y sueco. Análisis IA de cualquier palabra.</p>
-        <div class="mod-card-tags">
-          <span class="mod-tag">6 códigos</span>
-          <span class="mod-tag">Sueco integrado</span>
-          <span class="mod-tag">IA análisis</span>
-        </div>
-      </div>
-      <div class="mod-card teal-bg" onclick="openDemo()">
-        <div class="mod-card-arrow">→</div>
-        <span class="mod-card-icon">🎙️</span>
-        <h3>Dictado con voz</h3>
-        <p>Reconocimiento de voz real. Pronuncia frases de situaciones cotidianas y el sistema mide tu precisión fonética palabra a palabra con análisis acumulado.</p>
-        <div class="mod-card-tags">
-          <span class="mod-tag">Web Speech API</span>
-          <span class="mod-tag">Análisis fonético</span>
-          <span class="mod-tag">6 situaciones</span>
-        </div>
-      </div>
-      <div class="mod-card gold-bg" onclick="openDemo()">
-        <div class="mod-card-arrow">→</div>
-        <span class="mod-card-icon">🤖</span>
-        <h3>IA Generativa</h3>
-        <p>5 modos: Explícame, Traduce natural, Corrige, Hazlo nativo, Contexto real. Cada respuesta incluye IPA, contexto de uso y sugerencias de seguimiento.</p>
-        <div class="mod-card-tags">
-          <span class="mod-tag">5 modos</span>
-          <span class="mod-tag">Claude real</span>
-          <span class="mod-tag">Chips seguimiento</span>
-        </div>
-      </div>
-      <div class="mod-card mod-neuro" style="background:linear-gradient(135deg,#0F1B3C 0%,#1a2d5a 100%);border:1px solid rgba(255,255,255,.08)" onclick="openDemo()">
-        <div class="mod-card-arrow">→</div>
-        <span class="mod-card-icon">📊</span>
-        <h3>Tracker Notion integrado</h3>
-        <p>Cada sesión TRIDENTE se registra automáticamente en tu base de datos Notion: palabras nuevas, XP, precisión, racha, habilidades trabajadas y nota clínica neurodivergente. Tus mentees también pueden registrar su progreso.</p>
-        <div class="mod-card-tags">
-          <span class="mod-tag">Notion API</span>
-          <span class="mod-tag">Sprint TRIDENTE</span>
-          <span class="mod-tag">Multi-usuario</span>
-          <span class="mod-tag">Curva Ebbinghaus</span>
-        </div>
-      </div>
+      <div class="mod-card navy-bg" onclick="openDemo()"><div class="mod-card-arrow">→</div><span class="mod-card-icon">🌍</span><h3>NeuroLenguaje</h3><p>Conversaciones situacionales reales: cafetería, consulta médica, trabajo remoto, vida social, neurodiversidad.</p><div class="mod-card-tags"><span class="mod-tag">5 escenarios</span><span class="mod-tag">Audio nativo</span><span class="mod-tag">Feedback inmediato</span></div></div>
+      <div class="mod-card endo-bg" onclick="openDemo()"><div class="mod-card-arrow">→</div><span class="mod-card-icon">🧬</span><h3>Endolingüística</h3><p>Códigos consonánticos T·R, S·T·R, N·K·T en 5 lenguas simultáneas. Las leyes de Meulemans-Elias aplicadas al inglés y sueco.</p><div class="mod-card-tags"><span class="mod-tag">6 códigos</span><span class="mod-tag">Sueco integrado</span><span class="mod-tag">IA análisis</span></div></div>
+      <div class="mod-card teal-bg" onclick="openDemo()"><div class="mod-card-arrow">→</div><span class="mod-card-icon">🎙️</span><h3>Dictado con voz</h3><p>Reconocimiento de voz real. Pronuncia frases cotidianas y el sistema mide tu precisión fonética con análisis acumulado.</p><div class="mod-card-tags"><span class="mod-tag">Web Speech API</span><span class="mod-tag">Análisis fonético</span><span class="mod-tag">6 situaciones</span></div></div>
+      <div class="mod-card gold-bg" onclick="openDemo()"><div class="mod-card-arrow">→</div><span class="mod-card-icon">🤖</span><h3>IA Generativa</h3><p>5 modos: Explícame, Traduce natural, Corrige, Hazlo nativo, Contexto real. Cada respuesta incluye IPA y sugerencias de seguimiento.</p><div class="mod-card-tags"><span class="mod-tag">5 modos</span><span class="mod-tag">Claude real</span><span class="mod-tag">Chips seguimiento</span></div></div>
+      <div class="mod-card mod-neuro" style="background:linear-gradient(135deg,#0F1B3C 0%,#1a2d5a 100%);border:1px solid rgba(255,255,255,.08)" onclick="openDemo()"><div class="mod-card-arrow">→</div><span class="mod-card-icon">📊</span><h3>Tracker Notion integrado</h3><p>Cada sesión TRIDENTE se registra automáticamente en tu base de datos Notion: palabras nuevas, XP, precisión, racha, habilidades trabajadas y nota clínica neurodivergente.</p><div class="mod-card-tags"><span class="mod-tag">Notion API</span><span class="mod-tag">Sprint TRIDENTE</span><span class="mod-tag">Multi-usuario</span><span class="mod-tag">Curva Ebbinghaus</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- MÉTODO CIENTÍFICO -->
 <section class="method-section">
   <div class="method-inner">
     <div class="method-grid">
@@ -431,119 +293,43 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
         <div class="section-title">El Punto de Meulemans — hemisferio derecho</div>
         <div class="section-sub">El aprendizaje tradicional de idiomas usa el área de Broca (hemisferio izquierdo): memorización secuencial, repetición. LingNeuro activa el canal opuesto.</div>
         <div class="method-steps" style="margin-top:32px">
-          <div class="mstep">
-            <div class="mstep-num">1</div>
-            <div>
-              <div class="mstep-title">Código consonántico</div>
-              <div class="mstep-body">Las consonantes forman patrones binarios (T·R) y ternarios (S·T·R) que el cerebro procesa como ritmos, no como letras. Esto bypasa la decodificación fonológica que genera errores en dislexia.</div>
-            </div>
-          </div>
-          <div class="mstep">
-            <div class="mstep-num">2</div>
-            <div>
-              <div class="mstep-title">Activación hemisférica derecha</div>
-              <div class="mstep-body">El Punto de Meulemans (3ª circunvolución frontal derecha) procesa los patrones rítmicos consonánticos de forma holística — el mismo substrato que el razonamiento sistémico y la creatividad.</div>
-            </div>
-          </div>
-          <div class="mstep">
-            <div class="mstep-num">3</div>
-            <div>
-              <div class="mstep-title">Familias lingüísticas en paralelo</div>
-              <div class="mstep-body">Un código aprendido se activa en todas las lenguas de la misma familia. T·R en español activa earth (inglés) y jord (sueco) simultáneamente. No es memorización — es reconocimiento de patrón.</div>
-            </div>
-          </div>
-          <div class="mstep">
-            <div class="mstep-num">4</div>
-            <div>
-              <div class="mstep-title">Sesiones TRIDENTE de 25 min</div>
-              <div class="mstep-body">La ventana de atención sostenida para TDAH es 20-30 minutos. Cada sesión tiene una sola misión, feedback inmediato y registro automático. Sin dispersión, sin fatiga cognitiva acumulada.</div>
-            </div>
-          </div>
+          <div class="mstep"><div class="mstep-num">1</div><div><div class="mstep-title">Código consonántico</div><div class="mstep-body">Las consonantes forman patrones binarios (T·R) y ternarios (S·T·R) que el cerebro procesa como ritmos, no como letras. Esto bypasa la decodificación fonológica que genera errores en dislexia.</div></div></div>
+          <div class="mstep"><div class="mstep-num">2</div><div><div class="mstep-title">Activación hemisférica derecha</div><div class="mstep-body">El Punto de Meulemans (3ª circunvolución frontal derecha) procesa los patrones rítmicos consonánticos de forma holística — el mismo substrato que el razonamiento sistémico y la creatividad.</div></div></div>
+          <div class="mstep"><div class="mstep-num">3</div><div><div class="mstep-title">Familias lingüísticas en paralelo</div><div class="mstep-body">Un código aprendido se activa en todas las lenguas de la misma familia. T·R en español activa earth (inglés) y jord (sueco) simultáneamente. No es memorización — es reconocimiento de patrón.</div></div></div>
+          <div class="mstep"><div class="mstep-num">4</div><div><div class="mstep-title">Sesiones TRIDENTE de 25 min</div><div class="mstep-body">La ventana de atención sostenida para TDAH es 20-30 minutos. Cada sesión tiene una sola misión, feedback inmediato y registro automático. Sin dispersión, sin fatiga cognitiva acumulada.</div></div></div>
         </div>
       </div>
       <div>
         <div class="brain-card">
           <div class="brain-title">Áreas cerebrales activas</div>
           <div class="brain-areas">
-            <div class="brain-area">
-              <div class="ba-dot" style="background:var(--endo)"></div>
-              <div>
-                <div class="ba-title">Punto de Meulemans</div>
-                <div class="ba-sub">3ª circunvolución frontal derecha · Patrones rítmicos · Holístico</div>
-              </div>
-            </div>
-            <div class="brain-area">
-              <div class="ba-dot" style="background:var(--teal)"></div>
-              <div>
-                <div class="ba-title">Corteza auditiva derecha</div>
-                <div class="ba-sub">Prosodia · Melodía del lenguaje · Entonación natural</div>
-              </div>
-            </div>
-            <div class="brain-area">
-              <div class="ba-dot" style="background:var(--gold)"></div>
-              <div>
-                <div class="ba-title">Red de saliencia</div>
-                <div class="ba-sub">Activada por el ritmo consonántico · Atención selectiva TDAH</div>
-              </div>
-            </div>
-            <div class="brain-area">
-              <div class="ba-dot" style="background:var(--mag)"></div>
-              <div>
-                <div class="ba-title">Corteza prefrontal dorsolateral</div>
-                <div class="ba-sub">Razonamiento sistémico · Patrones entre familias lingüísticas</div>
-              </div>
-            </div>
+            <div class="brain-area"><div class="ba-dot" style="background:var(--endo)"></div><div><div class="ba-title">Punto de Meulemans</div><div class="ba-sub">3ª circunvolución frontal derecha · Patrones rítmicos · Holístico</div></div></div>
+            <div class="brain-area"><div class="ba-dot" style="background:var(--teal)"></div><div><div class="ba-title">Corteza auditiva derecha</div><div class="ba-sub">Prosodia · Melodía del lenguaje · Entonación natural</div></div></div>
+            <div class="brain-area"><div class="ba-dot" style="background:var(--gold)"></div><div><div class="ba-title">Red de saliencia</div><div class="ba-sub">Activada por el ritmo consonántico · Atención selectiva TDAH</div></div></div>
+            <div class="brain-area"><div class="ba-dot" style="background:var(--mag)"></div><div><div class="ba-title">Corteza prefrontal dorsolateral</div><div class="ba-sub">Razonamiento sistémico · Patrones entre familias lingüísticas</div></div></div>
           </div>
-          <div class="brain-note">
-            Dr. Josef Meulemans (Gante, 1942) · Dra. Christiane Meulemans + Dr. Josef Elias · Fundación Dr. J. Meulemans · Seminarios en Barcelona, México, Nueva York, Madrid
-          </div>
+          <div class="brain-note">Dr. Josef Meulemans (Gante, 1942) · Dra. Christiane Meulemans + Dr. Josef Elias · Fundación Dr. J. Meulemans · Seminarios en Barcelona, México, Nueva York, Madrid</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PARA QUIÉN -->
 <section class="who-section" id="quien">
   <div class="section-inner">
     <div class="section-eyebrow">Para quién es LingNeuro</div>
     <div class="section-title">No es para todos.<br>Es para ti.</div>
     <div class="who-grid">
-      <div class="who-card who-highlight">
-        <span class="who-emoji">🎯</span>
-        <h3>TDAH diagnosticado o en proceso</h3>
-        <p>Si la memorización clásica no funciona, si pierdes el hilo en clases largas, si necesitas ver el propósito inmediato de lo que aprendes — LingNeuro está construido para ti.</p>
-      </div>
-      <div class="who-card">
-        <span class="who-emoji">📖</span>
-        <h3>Dislexia del desarrollo</h3>
-        <p>El canal fonológico secuencial no es tu fuerte. El canal visual-rítmico sí. Los códigos consonánticos y las sílabas en color activan exactamente ese canal.</p>
-      </div>
-      <div class="who-card">
-        <span class="who-emoji">✨</span>
-        <h3>Altas capacidades</h3>
-        <p>Necesitas el sistema completo, no los ítem aislados. La Endolingüística conecta inglés, sueco, alemán, catalán y castellano en una sola arquitectura mental.</p>
-      </div>
-      <div class="who-card">
-        <span class="who-emoji">🇸🇪</span>
-        <h3>Hispanohablantes en Suecia</h3>
-        <p>Tienes sueco funcional y necesitas inglés para el trabajo internacional. Ambas lenguas comparten los códigos G·R·M — refuerzas las dos a la vez.</p>
-      </div>
-      <div class="who-card">
-        <span class="who-emoji">🏥</span>
-        <h3>Profesionales sanitarios</h3>
-        <p>Inglés médico con vocabulario de alta precisión: metacognición, función ejecutiva, evidence-based, pharmacogenomics. Contexto real, no turismo lingüístico.</p>
-      </div>
-      <div class="who-card">
-        <span class="who-emoji">🌱</span>
-        <h3>Adultos en reinvención</h3>
-        <p>Si fracasaste con otros métodos no es falta de capacidad — es incompatibilidad de canal. LingNeuro prueba que el problema no eras tú.</p>
-      </div>
+      <div class="who-card who-highlight"><span class="who-emoji">🎯</span><h3>TDAH diagnosticado o en proceso</h3><p>Si la memorización clásica no funciona, si pierdes el hilo en clases largas, si necesitas ver el propósito inmediato de lo que aprendes — LingNeuro está construido para ti.</p></div>
+      <div class="who-card"><span class="who-emoji">📖</span><h3>Dislexia del desarrollo</h3><p>El canal fonológico secuencial no es tu fuerte. El canal visual-rítmico sí. Los códigos consonánticos y las sílabas en color activan exactamente ese canal.</p></div>
+      <div class="who-card"><span class="who-emoji">✨</span><h3>Altas capacidades</h3><p>Necesitas el sistema completo, no los ítem aislados. La Endolingüística conecta inglés, sueco, alemán, catalán y castellano en una sola arquitectura mental.</p></div>
+      <div class="who-card"><span class="who-emoji">🇸🇪</span><h3>Hispanohablantes en Suecia</h3><p>Tienes sueco funcional y necesitas inglés para el trabajo internacional. Ambas lenguas comparten los códigos G·R·M — refuerzas las dos a la vez.</p></div>
+      <div class="who-card"><span class="who-emoji">🏥</span><h3>Profesionales sanitarios</h3><p>Inglés médico con vocabulario de alta precisión: metacognición, función ejecutiva, evidence-based, pharmacogenomics. Contexto real, no turismo lingüístico.</p></div>
+      <div class="who-card"><span class="who-emoji">🌱</span><h3>Adultos en reinvención</h3><p>Si fracasaste con otros métodos no es falta de capacidad — es incompatibilidad de canal. LingNeuro prueba que el problema no eras tú.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta-section">
   <div class="cta-inner">
     <div class="section-eyebrow" style="text-align:center">Empieza ahora</div>
@@ -557,15 +343,11 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="footer-logo">
-          <div class="footer-logo-mark">🧠</div>
-          <span class="footer-logo-name">LingNeuro</span>
-        </div>
+        <div class="footer-logo"><div class="footer-logo-mark">🧠</div><span class="footer-logo-name">LingNeuro</span></div>
         <p class="footer-desc">Plataforma de aprendizaje de inglés para perfiles neurodivergentes. Basada en la Endolingüística de Meulemans-Elias y potenciada con IA Claude.</p>
         <p style="font-size:12px;margin-top:12px;color:rgba(255,255,255,.25)">Un proyecto de UNIMED · Samuel Carmona Aguirre, MSc · Biomedical Scientist</p>
       </div>
@@ -589,66 +371,61 @@ footer{background:var(--navy);padding:48px 5vw 32px;color:rgba(255,255,255,.5)}
         <a href="https://unimed-consulting.es" target="_blank">unimed-consulting.es</a>
         <a href="#">Mentoría personal</a>
         <a href="#">CAPS Digital</a>
-        <a href="#">ContactO</a>
+        <a href="#">Contacto</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 LingNeuro · UNIMED Consulting · Samuel Carmona Aguirre</span>
-      <div style="display:flex;gap:16px">
-        <a href="#">Privacidad</a>
-        <a href="#">Términos</a>
-      </div>
+      <div style="display:flex;gap:16px"><a href="#">Privacidad</a><a href="#">Términos</a></div>
     </div>
   </div>
 </footer>
 
-<!-- DEMO MODAL -->
+<!-- DEMO MODAL — URLs corregidas apuntando a GitHub Pages -->
 <div class="demo-overlay" id="demoOverlay" onclick="if(event.target===this)closeDemo()">
   <div class="demo-box">
     <button class="demo-close" onclick="closeDemo()">✕</button>
     <h2>Elige tu módulo</h2>
     <p>Abre directamente en tu navegador. Requiere Chrome para reconocimiento de voz.</p>
     <div class="demo-modules">
-      <a class="demo-mod-link" href="lingneuro_v3.html" target="_blank">
+      <a class="demo-mod-link" href="https://clinicaerus.github.io/lingneuro/lingneuro_v3.html" target="_blank">
         <span class="dml-icon">🌍</span>
         <div><div class="dml-title">LingNeuro · Plataforma completa</div><div class="dml-sub">NeuroLenguaje · IA · Dictado · Tracker · Perfil</div></div>
         <span class="dml-arrow">→</span>
       </a>
-      <a class="demo-mod-link" href="lingneuro_endo_v4.html" target="_blank">
+      <a class="demo-mod-link" href="https://clinicaerus.github.io/lingneuro/lingneuro_endo_v4.html" target="_blank">
         <span class="dml-icon">🧬</span>
         <div><div class="dml-title">Endolingüística · Módulo Meulemans-Elias</div><div class="dml-sub">Códigos consonánticos · Sueco integrado · Análisis IA</div></div>
         <span class="dml-arrow">→</span>
       </a>
     </div>
     <div style="margin-top:16px;padding:12px;background:#f4f4f2;border-radius:10px;font-size:12px;color:#5a5a57;line-height:1.6">
-      💡 <strong>Para tu uso personal:</strong> descarga los archivos HTML y ábrelos con Chrome desde tu escritorio. Sin internet para la interfaz — solo para IA y reconocimiento de voz.
+      💡 <strong>Fase beta:</strong> gratis durante el período de prueba con mentees. Solo Chrome para voz e IA.
     </div>
   </div>
 </div>
 
 <script>
-// Demo modal
 function openDemo(){ document.getElementById('demoOverlay').classList.add('open') }
 function closeDemo(){ document.getElementById('demoOverlay').classList.remove('open') }
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeDemo() });
 
-// Animación código consonántico en el hero — cicla entre T·R, S·T·R, N·T
 const ANIM_CODES = [
-  { letters:['T','R'], label:'T·R', langs:[
+  { letters:['T','R'], langs:[
     {flag:'🏛️',name:'Catalán',word:'Te<b>RR</b>a',code:'T·R',sv:false},
     {flag:'🇪🇸',name:'Castellano',word:'Tie<b>RR</b>a',code:'T·R',sv:false},
     {flag:'🇬🇧',name:'Inglés',word:'ea<b>RT</b>h',code:'R·T ↔',sv:false},
     {flag:'🇸🇪',name:'Sueco B',word:'jo<b>RD</b>',code:'R·D',sv:true},
     {flag:'🇩🇪',name:'Alemán',word:'e<b>RD</b>e',code:'R·D',sv:false}
   ]},
-  { letters:['S','T','R'], label:'S·T·R', langs:[
+  { letters:['S','T','R'], langs:[
     {flag:'🏛️',name:'Catalán',word:'e<b>STR</b>ella',code:'S·T·R',sv:false},
     {flag:'🇪🇸',name:'Castellano',word:'e<b>STR</b>ella',code:'S·T·R',sv:false},
     {flag:'🇬🇧',name:'Inglés',word:'<b>ST</b>a<b>R</b>',code:'S·T·R',sv:false},
     {flag:'🇸🇪',name:'Sueco B',word:'<b>ST</b>jä<b>R</b>na',code:'S·T·R',sv:true},
     {flag:'🇩🇪',name:'Alemán',word:'<b>ST</b>e<b>R</b>n',code:'S·T·R',sv:false}
   ]},
-  { letters:['N','T'], label:'N·T', langs:[
+  { letters:['N','T'], langs:[
     {flag:'🏛️',name:'Catalán',word:'<b>N</b>i<b>T</b>',code:'N·T',sv:false},
     {flag:'🇪🇸',name:'Castellano',word:'<b>N</b>oche',code:'N·C',sv:false},
     {flag:'🇬🇧',name:'Inglés',word:'<b>N</b>igh<b>T</b>',code:'N·T',sv:false},
@@ -656,17 +433,14 @@ const ANIM_CODES = [
     {flag:'🇩🇪',name:'Alemán',word:'<b>N</b>ach<b>T</b>',code:'N·T',sv:false}
   ]}
 ];
-
 let animIdx = 0;
 function animateCode() {
   animIdx = (animIdx + 1) % ANIM_CODES.length;
   const c = ANIM_CODES[animIdx];
-  // Update letters
   const cl1 = document.getElementById('cl1');
   const cl2 = document.getElementById('cl2');
   if(cl1) cl1.textContent = c.letters[0];
   if(cl2) cl2.textContent = c.letters[c.letters.length-1];
-  // Update strip
   const strip = document.getElementById('langStrip');
   if(!strip) return;
   strip.innerHTML = c.langs.map(l => `
@@ -679,7 +453,6 @@ function animateCode() {
 }
 setInterval(animateCode, 3500);
 
-// Scroll fade-in
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.style.opacity = '1' });
 }, {threshold:0.1});
