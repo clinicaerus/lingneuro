@@ -481,18 +481,24 @@ const CODES = [
 ]
 
 const EQUIV_DATA = [
-  {rom:'C', ger:'G/V/W', 
-   romEx:'<span class=\"equiv-hl-rom\">C</span>e<span class=\"equiv-hl-rom\">L</span><span class=\"equiv-hl-rom\">T</span>a / <span class=\"equiv-hl-rom\">C</span>aLor',
-   gerEx:'<span class=\"equiv-hl-ger\">G</span>e<span class=\"equiv-hl-ger\">R</span><span class=\"equiv-hl-ger\">M</span>ánico / <span class=\"equiv-hl-ger\">V</span>äRme (SV)',
-   extra:'<span class=\"equiv-hl-rom\">C</span>asa (románico) → <span class=\"equiv-hl-ger\">H</span>us (SV) / <span class=\"equiv-hl-ger\">H</span>aus (DE)'},
-  {rom:'L', ger:'R', 
-   romEx:'Ca<span class=\"equiv-hl-rom\">L</span>or · So<span class=\"equiv-hl-rom\">L</span>',
-   gerEx:'Vä<span class=\"equiv-hl-ger\">R</span>me (SV) · So<span class=\"equiv-hl-ger\">R</span>ne (DE)',
-   extra:'Cata<span class=\"equiv-hl-rom\">L</span>á (CAT) → Kata<span class=\"equiv-hl-ger\">L</span>anskt (SV) · f<span class=\"equiv-hl-rom\">L</span>uir → st<span class=\"equiv-hl-ger\">R</span>öm (SV)'},
-  {rom:'T', ger:'D/TT', 
-   romEx:'Fra<span class=\"equiv-hl-rom\">T</span>er · Noc<span class=\"equiv-hl-rom\">T</span>e',
-   gerEx:'Bro<span class=\"equiv-hl-ger\">D</span>er (SV) · Na<span class=\"equiv-hl-ger\">TT</span> (SV)',
-   extra:'Fra<span class=\"equiv-hl-rom\">T</span>er → bro<span class=\"equiv-hl-ger\">D</span>er (SV) — D es T sonora'},
+  {
+    rom:'C', ger:'G/V/W',
+    romEx:'<b class="equiv-hl-rom">C</b>e<b class="equiv-hl-rom">L</b><b class="equiv-hl-rom">T</b>a / <b class="equiv-hl-rom">C</b>aLor',
+    gerEx:'<b class="equiv-hl-ger">G</b>e<b class="equiv-hl-ger">R</b><b class="equiv-hl-ger">M</b>anico / <b class="equiv-hl-ger">V</b>aRme (SV)',
+    extra:'<b class="equiv-hl-rom">C</b>asa → <b class="equiv-hl-ger">H</b>us (SV) / <b class="equiv-hl-ger">H</b>aus (DE)'
+  },
+  {
+    rom:'L', ger:'R',
+    romEx:'Ca<b class="equiv-hl-rom">L</b>or · So<b class="equiv-hl-rom">L</b>',
+    gerEx:'Va<b class="equiv-hl-ger">R</b>me (SV) · So<b class="equiv-hl-ger">R</b>ne (DE)',
+    extra:'Ca<b class="equiv-hl-rom">L</b>or → Va<b class="equiv-hl-ger">R</b>me · f<b class="equiv-hl-rom">L</b>uir → st<b class="equiv-hl-ger">R</b>om (SV)'
+  },
+  {
+    rom:'T', ger:'D/TT',
+    romEx:'Fra<b class="equiv-hl-rom">T</b>er · Noc<b class="equiv-hl-rom">T</b>e',
+    gerEx:'Bro<b class="equiv-hl-ger">D</b>er (SV) · Na<b class="equiv-hl-ger">TT</b> (SV)',
+    extra:'Fra<b class="equiv-hl-rom">T</b>er → bro<b class="equiv-hl-ger">D</b>er (SV) - D es T sonora'
+  }
 ]];
 
 const EQUIV_DATA = [
@@ -623,13 +629,14 @@ function prevCode() { currentCode=(currentCode-1+CODES.length)%CODES.length; ren
 // ── EQUIV ──
 function renderEquiv() {
   const t = document.getElementById('equivTable');
-  t.innerHTML = `<tr><th>Románica</th><th></th><th>Germánica</th><th>Ejemplos</th></tr>` +
-    EQUIV_DATA.map(e=>`<tr>
-      <td><span class="rom-letter">${e.rom}</span></td>
-      <td style="color:var(--muted);font-size:18px;padding:0 4px">→</td>
-      <td><span class="ger-letter">${e.ger}</span></td>
-      <td><div class="equiv-words">${e.romEx} → ${e.gerEx}<br><span style="font-size:10px;color:var(--muted)">${e.extra}</span></div></td>
-    </tr>`).join('');
+  t.innerHTML = '<tr><th>Romanica</th><th></th><th>Germanica</th><th>Ejemplos</th></tr>' +
+    EQUIV_DATA.map(function(e){ return '<tr>' +
+      '<td><span class="rom-letter">' + e.rom + '</span></td>' +
+      '<td style="color:var(--muted);font-size:18px;padding:0 4px">→</td>' +
+      '<td><span class="ger-letter">' + e.ger + '</span></td>' +
+      '<td><div class="equiv-words">' + e.romEx + ' → ' + e.gerEx + '<br><span style="font-size:10px;color:var(--muted)">' + e.extra + '</span></div></td>' +
+      '</tr>';
+    }).join('');
 }
 
 // ── IA ANALYSIS ──
